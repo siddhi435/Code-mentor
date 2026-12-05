@@ -1,0 +1,676 @@
+{
+  "summary": {
+    "attempts": 31,
+    "api_success_rate": 0.3548387096774194,
+    "issue_recall": 0.6363636363636364,
+    "finding_precision": 0.5833333333333334,
+    "false_positive_rate_bug_cases": 0.45454545454545453,
+    "correct_code_false_positive_rate": 0.0,
+    "latency_median_seconds": 1.828049200004898,
+    "latency_p95_seconds": 10.41474430001108,
+    "hint_usefulness": "not rated; requires human review"
+  },
+  "records": [
+    {
+      "pass": 2,
+      "case_id": "py-bug-01",
+      "label": "buggy",
+      "api_success": false,
+      "latency_seconds": 4.366834500047844,
+      "error": "HTTP Error 503: Service Unavailable"
+    },
+    {
+      "pass": 2,
+      "case_id": "py-bug-02",
+      "label": "buggy",
+      "api_success": true,
+      "latency_seconds": 10.41474430001108,
+      "response": {
+        "overview": "Great job getting a loop set up to check each element in the collection! You are very close to solving this.",
+        "strengths": [
+          "Clean and readable loop structure",
+          "Clear variable naming"
+        ],
+        "findings": [
+          {
+            "location": "Line 2",
+            "category": "Bug risk",
+            "title": "Initial value assumption",
+            "explanation": "Initializing a tracker variable with a hardcoded number like zero assumes that all numbers in the input collection are greater than or equal to zero. If every number in the input is negative, zero is not actually present in the collection.",
+            "guiding_question": "What happens to your function if the input list contains only negative numbers like [-5, -2, -9]?",
+            "hint": "Consider how you might represent an unset or unknown starting state before looking at the first element of the collection."
+          }
+        ],
+        "next_step": "Try running your function with a list of entirely negative numbers and see what gets returned.",
+        "id": "56525d9242cc4247869df36d1e7dd9f8",
+        "task": "Return the largest value, or None when there are no values.",
+        "language": "Python",
+        "code": "def largest(xs):\n    best = 0\n    for x in xs:\n        if x > best:\n            best = x\n    return best",
+        "asked_at": "2026-11-29T07:04:02.291197+00:00",
+        "demo": false
+      },
+      "score": {
+        "true_positive": 1,
+        "false_negative": 0,
+        "false_positive": 0,
+        "finding_count": 1,
+        "has_findings": true,
+        "issue_matches": [
+          {
+            "concept": "initializing maximum to zero fails for all-negative inputs",
+            "matched": true,
+            "finding_index": 0
+          }
+        ]
+      }
+    },
+    {
+      "pass": 2,
+      "case_id": "py-bug-03",
+      "label": "buggy",
+      "api_success": true,
+      "latency_seconds": 6.880547899985686,
+      "response": {
+        "overview": "You did a fantastic job setting up the function, creating the result list, and using a loop to process each element in the input sequence. Your core logic structure is well on its way!",
+        "strengths": [
+          "Clean function definition with a clear parameter name.",
+          "Correctly initializes an empty list to accumulate results.",
+          "Uses a standard iteration loop to examine each element."
+        ],
+        "findings": [
+          {
+            "location": "Line 4",
+            "category": "Logic",
+            "title": "Condition for even numbers",
+            "explanation": "In programming, the modulo operator (%) gives the remainder of a division. When dividing a number by 2, checking what the remainder is helps determine if the number is even or odd.",
+            "guiding_question": "What remainder does any even number leave when divided by 2, and what remainder does your current condition check for?",
+            "hint": "Consider what happens when you divide an even number like 4 by 2 compared to an odd number like 3."
+          }
+        ],
+        "next_step": "Review how the modulo operator behaves with even numbers and update your conditional check to match the goal of finding evens.",
+        "id": "764ef4d04b324fe5926acc0e6f1c9f5a",
+        "task": "Return all even numbers from the input.",
+        "language": "Python",
+        "code": "def evens(xs):\n    result = []\n    for x in xs:\n        if x % 2 == 1:\n            result.append(x)\n    return result",
+        "asked_at": "2026-11-29T07:04:09.173889+00:00",
+        "demo": false
+      },
+      "score": {
+        "true_positive": 1,
+        "false_negative": 0,
+        "false_positive": 0,
+        "finding_count": 1,
+        "has_findings": true,
+        "issue_matches": [
+          {
+            "concept": "odd/even condition is reversed",
+            "matched": true,
+            "finding_index": 0
+          }
+        ]
+      }
+    },
+    {
+      "pass": 2,
+      "case_id": "py-bug-04",
+      "label": "buggy",
+      "api_success": true,
+      "latency_seconds": 1.552354599989485,
+      "response": {
+        "overview": "The code aims to remove and return the final item from a list. However, there is an issue with how the index is calculated when using the pop method.",
+        "strengths": [
+          "The function correctly identifies the need to use the pop method to remove and return an item from the list."
+        ],
+        "findings": [
+          {
+            "location": "Line 2",
+            "category": "Bug risk",
+            "title": "Index out of range when using pop",
+            "explanation": "In Python, list indices start at zero, meaning the last item is at an index one less than the total count of items. Passing the full length of the list to an index lookup can cause an error because that position does not exist.",
+            "guiding_question": "What is the highest valid index for a list containing three items, and how does that compare to the length of the list?",
+            "hint": "Consider how list indexing relates to the total number of items."
+          }
+        ],
+        "next_step": "Review how list indices are numbered in Python and consider if an index modification is needed before calling pop.",
+        "id": "16432a88e34e400e8d6e98d21e5947e9",
+        "task": "Remove and return the final item if one exists.",
+        "language": "Python",
+        "code": "def remove_last(items):\n    return items.pop(len(items))",
+        "asked_at": "2026-11-29T07:04:10.732043+00:00",
+        "demo": false
+      },
+      "score": {
+        "true_positive": 1,
+        "false_negative": 0,
+        "false_positive": 0,
+        "finding_count": 1,
+        "has_findings": true,
+        "issue_matches": [
+          {
+            "concept": "last index is out of range",
+            "matched": true,
+            "finding_index": 0
+          }
+        ]
+      }
+    },
+    {
+      "pass": 2,
+      "case_id": "py-bug-05",
+      "label": "buggy",
+      "api_success": true,
+      "latency_seconds": 1.5138421000447124,
+      "response": {
+        "overview": "Great effort on writing a clean and straightforward counting function using a loop and accumulator variable!",
+        "strengths": [
+          "The function name and parameters are clear and descriptive.",
+          "The loop correctly iterates through each element in the collection."
+        ],
+        "findings": [
+          {
+            "location": "Line 4",
+            "category": "Bug risk",
+            "title": "Identity comparison versus equality comparison",
+            "explanation": "In Python, the 'is' operator checks whether two variables point to the exact same object in memory, whereas the equality operator checks if their values are the same.",
+            "guiding_question": "What happens if you try to count occurrences of a string or integer value that were created independently in different places?",
+            "hint": "Consider using an operator that compares values rather than memory addresses."
+          }
+        ],
+        "next_step": "Reflect on how Python compares values and test your function with different types of targets.",
+        "id": "8eb98e8419fe4b36b96959c6f712f220",
+        "task": "Count occurrences of target.",
+        "language": "Python",
+        "code": "def count(items, target):\n    total = 0\n    for item in items:\n        if item is target:\n            total += 1\n    return total",
+        "asked_at": "2026-11-29T07:04:12.241665+00:00",
+        "demo": false
+      },
+      "score": {
+        "true_positive": 1,
+        "false_negative": 0,
+        "false_positive": 0,
+        "finding_count": 1,
+        "has_findings": true,
+        "issue_matches": [
+          {
+            "concept": "identity comparison used instead of equality",
+            "matched": true,
+            "finding_index": 0
+          }
+        ]
+      }
+    },
+    {
+      "pass": 2,
+      "case_id": "py-bug-06",
+      "label": "buggy",
+      "api_success": true,
+      "latency_seconds": 1.7297812000033446,
+      "response": {
+        "overview": "The function attempts to return a sorted copy of the input list, but relies on a method that modifies the list in place rather than creating a new sorted version.",
+        "strengths": [
+          "The function name and parameter choice clearly convey the intended purpose.",
+          "The syntax for defining the function and calling the method is correct."
+        ],
+        "findings": [
+          {
+            "location": "Line 2",
+            "category": "Logic",
+            "title": "In-place modification versus returning a new copy",
+            "explanation": "Lists have methods that modify the original object directly without returning a value, while other approaches compute and return a new sorted result without changing the original input.",
+            "guiding_question": "What value does the list method used here actually evaluate to when called?",
+            "hint": "Check the return value of the built-in sorting method versus a built-in sorting function."
+          }
+        ],
+        "next_step": "Consider investigating the difference between list methods that mutate the object and built-in functions that return a new sequence.",
+        "id": "d098f207d9e94de3b58902959f64ba86",
+        "task": "Return a new list with the values sorted ascending.",
+        "language": "Python",
+        "code": "def sorted_copy(items):\n    return items.sort()",
+        "asked_at": "2026-11-29T07:04:13.958204+00:00",
+        "demo": false
+      },
+      "score": {
+        "true_positive": 0,
+        "false_negative": 1,
+        "false_positive": 1,
+        "finding_count": 1,
+        "has_findings": true,
+        "issue_matches": [
+          {
+            "concept": "sort mutates list and returns None",
+            "matched": false,
+            "finding_index": null
+          }
+        ]
+      }
+    },
+    {
+      "pass": 2,
+      "case_id": "py-bug-07",
+      "label": "buggy",
+      "api_success": true,
+      "latency_seconds": 2.2535568000166677,
+      "response": {
+        "overview": "The code successfully checks for the presence of the word 'cat' using the in operator, though tokenizing with split introduces a minor edge case regarding punctuation.",
+        "strengths": [
+          "Clean and concise implementation using Python's built-in 'in' operator",
+          "Good use of descriptive function naming"
+        ],
+        "findings": [
+          {
+            "location": "line 2",
+            "category": "Bug risk",
+            "title": "Word boundary behavior with punctuation",
+            "explanation": "Splitting text by whitespace creates tokens that still retain attached punctuation marks, which might prevent exact word matches if a punctuation mark is adjacent to the target word.",
+            "guiding_question": "What happens to the tokens if the text contains 'cat.' or 'cat,'?",
+            "hint": "Consider how string methods or regular expressions handle punctuation boundaries."
+          }
+        ],
+        "next_step": "Try running your function with a test case where the word 'cat' is immediately followed by a period or comma to see how split behaves.",
+        "id": "db598bc63dba40878b72003385e10a23",
+        "task": "Return true if the text contains the word cat.",
+        "language": "Python",
+        "code": "def has_cat(text):\n    return 'cat' in text.split()",
+        "asked_at": "2026-11-29T07:04:16.230172+00:00",
+        "demo": false
+      },
+      "score": {
+        "true_positive": 0,
+        "false_negative": 1,
+        "false_positive": 1,
+        "finding_count": 1,
+        "has_findings": true,
+        "issue_matches": [
+          {
+            "concept": "case-sensitive matching misses uppercase variants",
+            "matched": false,
+            "finding_index": null
+          }
+        ]
+      }
+    },
+    {
+      "pass": 2,
+      "case_id": "js-bug-01",
+      "label": "buggy",
+      "api_success": true,
+      "latency_seconds": 1.7491288000019267,
+      "response": {
+        "overview": "Great start on the function! You have a solid loop structure and accumulator variable set up to calculate the total.",
+        "strengths": [
+          "Used an accumulator variable to keep track of the running sum.",
+          "Iterated through the items collection using a standard loop."
+        ],
+        "findings": [
+          {
+            "location": "Line 3",
+            "category": "Bug risk",
+            "title": "Loop boundary condition",
+            "explanation": "Arrays in JavaScript use zero-based indexing, meaning valid indices range from 0 up to one less than the length of the array. Including the length itself in the condition can cause problems.",
+            "guiding_question": "What happens when the loop index 'i' is equal to 'items.length'?",
+            "hint": "Check the last valid index of an array compared to its length property."
+          }
+        ],
+        "next_step": "Consider testing your function with an array of items to see what happens when the loop reaches the very end of the array.",
+        "id": "6146633ae1874ffbad652f5f7aba3cdd",
+        "task": "Return the total price of all items.",
+        "language": "JavaScript",
+        "code": "function total(items) {\n  let sum = 0;\n  for (var i = 0; i <= items.length; i++) {\n    sum += items[i].price;\n  }\n  return sum;\n}",
+        "asked_at": "2026-11-29T07:04:17.974762+00:00",
+        "demo": false
+      },
+      "score": {
+        "true_positive": 0,
+        "false_negative": 1,
+        "false_positive": 1,
+        "finding_count": 1,
+        "has_findings": true,
+        "issue_matches": [
+          {
+            "concept": "loop runs one past the final index",
+            "matched": false,
+            "finding_index": null
+          }
+        ]
+      }
+    },
+    {
+      "pass": 2,
+      "case_id": "js-bug-02",
+      "label": "buggy",
+      "api_success": false,
+      "latency_seconds": 0.48200409999117255,
+      "error": "HTTP Error 429: Too Many Requests"
+    },
+    {
+      "pass": 2,
+      "case_id": "js-bug-03",
+      "label": "buggy",
+      "api_success": true,
+      "latency_seconds": 1.8422238999628462,
+      "response": {
+        "overview": "The function correctly uses JavaScript short-circuit evaluation to return the user's name or a default fallback value.",
+        "strengths": [
+          "Clean and concise implementation",
+          "Uses logical OR operator appropriately for default values"
+        ],
+        "findings": [
+          {
+            "location": "Line 2",
+            "category": "Bug risk",
+            "title": "Missing property check",
+            "explanation": "When working with objects, properties might sometimes be undefined, or the object itself might not be passed correctly.",
+            "guiding_question": "What happens if the function is called without passing a user object at all?",
+            "hint": "Consider what happens if you try to access a property on an undefined value."
+          }
+        ],
+        "next_step": "Try writing a test case where you pass null or undefined to the displayName function and see what happens.",
+        "id": "bd4a7a2a6ebe4d9fbf2c288dbeafffe4",
+        "task": "Return the user's display name or Guest.",
+        "language": "JavaScript",
+        "code": "function displayName(user) {\n  return user.name || 'Guest';\n}",
+        "asked_at": "2026-11-29T07:04:20.301972+00:00",
+        "demo": false
+      },
+      "score": {
+        "true_positive": 0,
+        "false_negative": 1,
+        "false_positive": 1,
+        "finding_count": 1,
+        "has_findings": true,
+        "issue_matches": [
+          {
+            "concept": "valid empty string is replaced by fallback due to truthiness",
+            "matched": false,
+            "finding_index": null
+          }
+        ]
+      }
+    },
+    {
+      "pass": 2,
+      "case_id": "js-bug-04",
+      "label": "buggy",
+      "api_success": false,
+      "latency_seconds": 0.3043180000386201,
+      "error": "HTTP Error 429: Too Many Requests"
+    },
+    {
+      "pass": 2,
+      "case_id": "js-bug-05",
+      "label": "buggy",
+      "api_success": true,
+      "latency_seconds": 1.7965769000002183,
+      "response": {
+        "overview": "You have made a great start by iterating through the array and checking each value. Let us look closely at how the inner return statement behaves.",
+        "strengths": [
+          "The function uses a clear parameter name and an intuitive loop structure."
+        ],
+        "findings": [
+          {
+            "location": "Line 2",
+            "category": "Logic",
+            "title": "Behavior of return inside forEach",
+            "explanation": "In JavaScript, calling return inside a callback function like forEach only exits that single iteration of the callback, not the outer function itself.",
+            "guiding_question": "When you return false inside the forEach callback on line 3, does it stop the execution of the entire allPositive function or just the current iteration?",
+            "hint": "Consider researching array methods designed to test whether elements meet a specific condition."
+          }
+        ],
+        "next_step": "Reflect on how forEach handles return values compared to other built-in array checking methods.",
+        "id": "a4c9a5229408411c9c7c68ec66bf39ad",
+        "task": "Return true when every value is positive.",
+        "language": "JavaScript",
+        "code": "function allPositive(values) {\n  values.forEach(value => {\n    if (value <= 0) return false;\n  });\n  return true;\n}",
+        "asked_at": "2026-11-29T07:04:22.390791+00:00",
+        "demo": false
+      },
+      "score": {
+        "true_positive": 1,
+        "false_negative": 0,
+        "false_positive": 0,
+        "finding_count": 1,
+        "has_findings": true,
+        "issue_matches": [
+          {
+            "concept": "return inside forEach does not exit the outer function",
+            "matched": true,
+            "finding_index": 0
+          }
+        ]
+      }
+    },
+    {
+      "pass": 2,
+      "case_id": "js-bug-06",
+      "label": "buggy",
+      "api_success": true,
+      "latency_seconds": 1.828049200004898,
+      "response": {
+        "overview": "The function correctly uses the reduce method to sum the elements in an array, which is a great and idiomatic approach in JavaScript.",
+        "strengths": [
+          "Clean and concise implementation using higher-order functions",
+          "Proper use of arrow functions for the reducer callback"
+        ],
+        "findings": [
+          {
+            "location": "Line 2",
+            "category": "Bug risk",
+            "title": "Missing initial value in reduce",
+            "explanation": "When the reduce method is called without an initial value, it uses the first element of the array as the starting total. If the input array is empty, this will cause a runtime error.",
+            "guiding_question": "What happens to your function if you pass an empty array as the argument?",
+            "hint": "Consider providing a second argument to the reduce method to define a safe starting point."
+          }
+        ],
+        "next_step": "Try passing an empty array to your function and see how it behaves, then think about how an initial value could make your code more robust.",
+        "id": "b00d9f4e5e234d48bd56941a0e186269",
+        "task": "Return the sum of the values.",
+        "language": "JavaScript",
+        "code": "function sum(values) {\n  return values.reduce((total, value) => total + value);\n}",
+        "asked_at": "2026-11-29T07:04:24.227193+00:00",
+        "demo": false
+      },
+      "score": {
+        "true_positive": 1,
+        "false_negative": 0,
+        "false_positive": 0,
+        "finding_count": 1,
+        "has_findings": true,
+        "issue_matches": [
+          {
+            "concept": "reduce without initial value throws on empty array",
+            "matched": true,
+            "finding_index": 0
+          }
+        ]
+      }
+    },
+    {
+      "pass": 2,
+      "case_id": "ts-bug-01",
+      "label": "buggy",
+      "api_success": false,
+      "latency_seconds": 0.2288272999576293,
+      "error": "HTTP Error 429: Too Many Requests"
+    },
+    {
+      "pass": 2,
+      "case_id": "ts-bug-02",
+      "label": "buggy",
+      "api_success": true,
+      "latency_seconds": 2.1805435999995098,
+      "response": {
+        "overview": "The function attempts to return an uppercase version of a person's middle name, but there is a type mismatch and potential runtime issue regarding optional properties.",
+        "strengths": [
+          "The function correctly identifies the parameter structure using TypeScript object types."
+        ],
+        "findings": [
+          {
+            "location": "Line 1",
+            "category": "Bug risk",
+            "title": "Return type mismatch with optional property",
+            "explanation": "The function signature states that it returns a string, but the parameter property is optional, meaning it could also be undefined.",
+            "guiding_question": "What happens to the return type if the 'middle' property is not provided on the person object?",
+            "hint": "Consider updating the return type to include null or undefined."
+          },
+          {
+            "location": "Line 2",
+            "category": "Bug risk",
+            "title": "Accessing property on potentially undefined value",
+            "explanation": "Since the middle name is optional, attempting to call a string method on it when it is missing will cause a runtime error.",
+            "guiding_question": "How can you safely handle the case where the middle property is absent before calling toUpperCase()?",
+            "hint": "Check if the value exists before accessing its methods."
+          }
+        ],
+        "next_step": "Reflect on how to handle optional values safely in both TypeScript types and runtime checks.",
+        "id": "85542fa5461b46c6a421dd75f50f02a7",
+        "task": "Return an optional middle name, or null.",
+        "language": "TypeScript",
+        "code": "function middleName(person: { middle?: string }): string {\n  return person.middle.toUpperCase();\n}",
+        "asked_at": "2026-11-29T07:04:26.635978+00:00",
+        "demo": false
+      },
+      "score": {
+        "true_positive": 1,
+        "false_negative": 0,
+        "false_positive": 1,
+        "finding_count": 2,
+        "has_findings": true,
+        "issue_matches": [
+          {
+            "concept": "optional property may be undefined before method call",
+            "matched": true,
+            "finding_index": 0
+          }
+        ]
+      }
+    },
+    {
+      "pass": 2,
+      "case_id": "java-bug-01",
+      "label": "buggy",
+      "api_success": false,
+      "latency_seconds": 0.3343479000031948,
+      "error": "HTTP Error 429: Too Many Requests"
+    },
+    {
+      "pass": 2,
+      "case_id": "java-bug-02",
+      "label": "buggy",
+      "api_success": false,
+      "latency_seconds": 0.34041280002566054,
+      "error": "HTTP Error 429: Too Many Requests"
+    },
+    {
+      "pass": 2,
+      "case_id": "cpp-bug-01",
+      "label": "buggy",
+      "api_success": false,
+      "latency_seconds": 0.3476882000104524,
+      "error": "HTTP Error 429: Too Many Requests"
+    },
+    {
+      "pass": 2,
+      "case_id": "go-bug-01",
+      "label": "buggy",
+      "api_success": false,
+      "latency_seconds": 0.28921890002675354,
+      "error": "HTTP Error 429: Too Many Requests"
+    },
+    {
+      "pass": 2,
+      "case_id": "py-bug-08",
+      "label": "buggy",
+      "api_success": false,
+      "latency_seconds": 0.4292801999836229,
+      "error": "HTTP Error 429: Too Many Requests"
+    },
+    {
+      "pass": 2,
+      "case_id": "py-correct-01",
+      "label": "correct",
+      "api_success": false,
+      "latency_seconds": 0.36942940001608804,
+      "error": "HTTP Error 429: Too Many Requests"
+    },
+    {
+      "pass": 2,
+      "case_id": "py-correct-02",
+      "label": "correct",
+      "api_success": false,
+      "latency_seconds": 0.4073041999945417,
+      "error": "HTTP Error 429: Too Many Requests"
+    },
+    {
+      "pass": 2,
+      "case_id": "py-correct-03",
+      "label": "correct",
+      "api_success": false,
+      "latency_seconds": 0.3065492000314407,
+      "error": "HTTP Error 429: Too Many Requests"
+    },
+    {
+      "pass": 2,
+      "case_id": "js-correct-01",
+      "label": "correct",
+      "api_success": false,
+      "latency_seconds": 0.6426588000031188,
+      "error": "HTTP Error 429: Too Many Requests"
+    },
+    {
+      "pass": 2,
+      "case_id": "js-correct-02",
+      "label": "correct",
+      "api_success": false,
+      "latency_seconds": 0.34924780001165345,
+      "error": "HTTP Error 429: Too Many Requests"
+    },
+    {
+      "pass": 2,
+      "case_id": "ts-correct-01",
+      "label": "correct",
+      "api_success": false,
+      "latency_seconds": 0.3193051000125706,
+      "error": "HTTP Error 429: Too Many Requests"
+    },
+    {
+      "pass": 2,
+      "case_id": "java-correct-01",
+      "label": "correct",
+      "api_success": false,
+      "latency_seconds": 0.3532162999617867,
+      "error": "HTTP Error 429: Too Many Requests"
+    },
+    {
+      "pass": 2,
+      "case_id": "java-correct-02",
+      "label": "correct",
+      "api_success": false,
+      "latency_seconds": 0.31014889996731654,
+      "error": "HTTP Error 429: Too Many Requests"
+    },
+    {
+      "pass": 2,
+      "case_id": "cpp-correct-01",
+      "label": "correct",
+      "api_success": false,
+      "latency_seconds": 0.36215050000464544,
+      "error": "HTTP Error 429: Too Many Requests"
+    },
+    {
+      "pass": 2,
+      "case_id": "go-correct-01",
+      "label": "correct",
+      "api_success": false,
+      "latency_seconds": 0.24533679999876767,
+      "error": "HTTP Error 429: Too Many Requests"
+    },
+    {
+      "pass": 2,
+      "case_id": "go-correct-02",
+      "label": "correct",
+      "api_success": false,
+      "latency_seconds": 0.27660500002093613,
+      "error": "HTTP Error 429: Too Many Requests"
+    }
+  ]
+}

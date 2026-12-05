@@ -24,9 +24,14 @@ class Settings(BaseSettings):
 
 settings = Settings()
 app = FastAPI(title="Code Mentor API", version="1.0.0", description="Socratic code review for students")
+allowed_origins = [
+    origin.strip().rstrip("/")
+    for origin in settings.frontend_origin.split(",")
+    if origin.strip()
+]
 app.add_middleware(
     CORSMiddleware,
-    allow_origins=[settings.frontend_origin, "http://localhost:3000", "http://127.0.0.1:3000"],
+    allow_origins=list(dict.fromkeys(allowed_origins + ["http://localhost:3000", "http://127.0.0.1:3000"])),
     allow_credentials=True,
     allow_methods=["GET", "POST"],
     allow_headers=["*"],

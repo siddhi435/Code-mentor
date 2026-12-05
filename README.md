@@ -50,7 +50,9 @@ Code Mentor is a student-focused code-review mentor built with Next.js, FastAPI,
 - **Backend:** Python 3.10+, FastAPI, Pydantic, SQLite
 - **LLM:** Gemini API through Google's `google-genai` SDK
 
-## Run on Windows
+## Run locally on Windows
+
+You will need Python 3.10 or newer, Node.js with npm, and a Gemini API key for live reviews. Without a key, the API runs in demo mode and returns a sample review that does not analyze the submitted code.
 
 ### 1. Configure Gemini
 
@@ -61,14 +63,14 @@ if not exist backend\.env copy backend\.env.example backend\.env
 notepad backend\.env
 ```
 
-Set `GEMINI_API_KEY` to your key. The default model is `gemini-3.5-flash-lite`; change it with `GEMINI_MODEL` if needed.
+Set `GEMINI_API_KEY` to your key. `GEMINI_MODEL` defaults to `gemini-3.5-flash-lite`, and `FRONTEND_ORIGIN` defaults to `http://localhost:3000`; change these values in `backend/.env` if needed. Keep the key private and do not commit the environment file.
 
 ### 2. Start the API
 
 In a Command Prompt window:
 
 ```cmd
-cd /d C:\Users\hiral\CodeAssistant\backend
+cd backend
 python -m pip install -r requirements.txt
 python -m uvicorn app.main:app --reload --port 8000
 ```
@@ -77,15 +79,16 @@ Keep this window open. API docs are at [http://127.0.0.1:8000/docs](http://127.0
 
 ### 3. Start the frontend
 
-In a second Command Prompt window:
+Open a second Command Prompt window at the project root and run:
 
 ```cmd
-cd /d C:\Users\hiral\CodeAssistant
 npm.cmd install
 npm.cmd run dev
 ```
 
-Open [http://localhost:3000](http://localhost:3000). The frontend calls the API at `http://127.0.0.1:8000`. If you use a different API address, set `NEXT_PUBLIC_API_URL` in `frontend/.env.local`.
+Open [http://localhost:3000](http://localhost:3000). The frontend calls the API at `http://127.0.0.1:8000`. If you use a different API address, copy `frontend/.env.local.example` to `frontend/.env.local` and set `NEXT_PUBLIC_API_URL` there, then restart the frontend.
+
+To run the frontend checks from the project root, use `npm.cmd run lint` or `npm.cmd run build`.
 
 ## API endpoints
 
@@ -119,11 +122,18 @@ Returns the latest 30 locally saved reviews.
 
 Submitted code is sent to Gemini when a live review is requested and is also stored in the local SQLite database. Remove API keys, passwords, tokens, and other secrets before submitting code. Gemini's free tier has usage limits, and Google may use free-tier prompts to improve its products. Review Google's current [Gemini API pricing and terms](https://ai.google.dev/gemini-api/docs/pricing) before using sensitive or proprietary code.
 
+## Initial benchmark
+
+On 2026-11-29, Code Mentor was evaluated with Gemini model `gemini-3.5-flash-lite` on 31 labeled snippets (20 buggy, 11 correct) across Python, JavaScript, TypeScript, Java, C++, and Go. Three passes made 93 requests; 88 succeeded (94.6% overall). Across the three passes, median issue recall was **80%** (range 76.5–85%), median finding precision was **64%** (59.1–68%), and the median correct-code false-positive rate was **20%** (20–27.3%). Median request latency was **1.97 s** (1.96–2.02 s); median p95 latency was **9.75 s** (9.29–10.23 s).
+
+Issue scoring matches generated finding text against per-issue aliases and regular expressions. These are automatic proxy scores, not human or semantic-judge ratings. Quality scores use successful responses only; five calls failed with HTTP 503. Hint usefulness has not been rated. See the [raw three-pass report](backend/evaluation/results/20261129T070626Z/report.json), [labeled cases](backend/evaluation/cases.json), and [evaluation instructions](backend/evaluation/README.md) for the data and method.
+
 ## Project structure
 
 ```text
 backend/app/main.py       FastAPI routes, Gemini prompt, schemas, error handling
 backend/app/database.py   SQLite persistence for review history
+backend/evaluation/       Labeled benchmark, runner, and raw evaluation results
 frontend/app/page.tsx     Code review form, history, and guided feedback UI
 frontend/app/globals.css  Midnight Terminal palette and font setup
 ```

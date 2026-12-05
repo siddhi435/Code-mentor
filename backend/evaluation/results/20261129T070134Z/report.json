@@ -1,0 +1,839 @@
+{
+  "created_at_utc": "2026-11-29T07:01:39.309250+00:00",
+  "api": "http://127.0.0.1:8000",
+  "model": "gemini-3.5-flash-lite",
+  "dataset_size": 31,
+  "passes": 3,
+  "scoring_note": "Alias/regex matching over generated finding text; not semantic adjudication.",
+  "combined": {
+    "attempts": 93,
+    "api_success_rate": 0.0,
+    "issue_recall": null,
+    "finding_precision": null,
+    "false_positive_rate_bug_cases": 0.0,
+    "correct_code_false_positive_rate": 0.0,
+    "latency_median_seconds": null,
+    "latency_p95_seconds": null,
+    "hint_usefulness": "not rated; requires human review"
+  },
+  "across_passes": {
+    "issue_recall": {
+      "median": null,
+      "range": null
+    },
+    "finding_precision": {
+      "median": null,
+      "range": null
+    },
+    "false_positive_rate_bug_cases": {
+      "median": 0.0,
+      "range": [
+        0.0,
+        0.0
+      ]
+    },
+    "correct_code_false_positive_rate": {
+      "median": 0.0,
+      "range": [
+        0.0,
+        0.0
+      ]
+    },
+    "latency_median_seconds": {
+      "median": null,
+      "range": null
+    },
+    "latency_p95_seconds": {
+      "median": null,
+      "range": null
+    },
+    "api_success_rate": {
+      "median": 0.0,
+      "range": [
+        0.0,
+        0.0
+      ]
+    }
+  },
+  "pass_summaries": [
+    {
+      "attempts": 31,
+      "api_success_rate": 0.0,
+      "issue_recall": null,
+      "finding_precision": null,
+      "false_positive_rate_bug_cases": 0.0,
+      "correct_code_false_positive_rate": 0.0,
+      "latency_median_seconds": null,
+      "latency_p95_seconds": null,
+      "hint_usefulness": "not rated; requires human review"
+    },
+    {
+      "attempts": 31,
+      "api_success_rate": 0.0,
+      "issue_recall": null,
+      "finding_precision": null,
+      "false_positive_rate_bug_cases": 0.0,
+      "correct_code_false_positive_rate": 0.0,
+      "latency_median_seconds": null,
+      "latency_p95_seconds": null,
+      "hint_usefulness": "not rated; requires human review"
+    },
+    {
+      "attempts": 31,
+      "api_success_rate": 0.0,
+      "issue_recall": null,
+      "finding_precision": null,
+      "false_positive_rate_bug_cases": 0.0,
+      "correct_code_false_positive_rate": 0.0,
+      "latency_median_seconds": null,
+      "latency_p95_seconds": null,
+      "hint_usefulness": "not rated; requires human review"
+    }
+  ],
+  "records": [
+    {
+      "pass": 1,
+      "case_id": "py-bug-01",
+      "label": "buggy",
+      "api_success": false,
+      "latency_seconds": 0.36624480003956705,
+      "error": "HTTP Error 503: Service Unavailable"
+    },
+    {
+      "pass": 1,
+      "case_id": "py-bug-02",
+      "label": "buggy",
+      "api_success": false,
+      "latency_seconds": 0.042580600013025105,
+      "error": "HTTP Error 503: Service Unavailable"
+    },
+    {
+      "pass": 1,
+      "case_id": "py-bug-03",
+      "label": "buggy",
+      "api_success": false,
+      "latency_seconds": 0.04851620004046708,
+      "error": "HTTP Error 503: Service Unavailable"
+    },
+    {
+      "pass": 1,
+      "case_id": "py-bug-04",
+      "label": "buggy",
+      "api_success": false,
+      "latency_seconds": 0.040778900031000376,
+      "error": "HTTP Error 503: Service Unavailable"
+    },
+    {
+      "pass": 1,
+      "case_id": "py-bug-05",
+      "label": "buggy",
+      "api_success": false,
+      "latency_seconds": 0.04495060001499951,
+      "error": "HTTP Error 503: Service Unavailable"
+    },
+    {
+      "pass": 1,
+      "case_id": "py-bug-06",
+      "label": "buggy",
+      "api_success": false,
+      "latency_seconds": 0.0357986000017263,
+      "error": "HTTP Error 503: Service Unavailable"
+    },
+    {
+      "pass": 1,
+      "case_id": "py-bug-07",
+      "label": "buggy",
+      "api_success": false,
+      "latency_seconds": 0.08511379995616153,
+      "error": "HTTP Error 503: Service Unavailable"
+    },
+    {
+      "pass": 1,
+      "case_id": "js-bug-01",
+      "label": "buggy",
+      "api_success": false,
+      "latency_seconds": 0.057649799971841276,
+      "error": "HTTP Error 503: Service Unavailable"
+    },
+    {
+      "pass": 1,
+      "case_id": "js-bug-02",
+      "label": "buggy",
+      "api_success": false,
+      "latency_seconds": 0.05887720000464469,
+      "error": "HTTP Error 503: Service Unavailable"
+    },
+    {
+      "pass": 1,
+      "case_id": "js-bug-03",
+      "label": "buggy",
+      "api_success": false,
+      "latency_seconds": 0.0418673999956809,
+      "error": "HTTP Error 503: Service Unavailable"
+    },
+    {
+      "pass": 1,
+      "case_id": "js-bug-04",
+      "label": "buggy",
+      "api_success": false,
+      "latency_seconds": 0.039597900002263486,
+      "error": "HTTP Error 503: Service Unavailable"
+    },
+    {
+      "pass": 1,
+      "case_id": "js-bug-05",
+      "label": "buggy",
+      "api_success": false,
+      "latency_seconds": 0.0351035000057891,
+      "error": "HTTP Error 503: Service Unavailable"
+    },
+    {
+      "pass": 1,
+      "case_id": "js-bug-06",
+      "label": "buggy",
+      "api_success": false,
+      "latency_seconds": 0.042465100006666034,
+      "error": "HTTP Error 503: Service Unavailable"
+    },
+    {
+      "pass": 1,
+      "case_id": "ts-bug-01",
+      "label": "buggy",
+      "api_success": false,
+      "latency_seconds": 0.03755400003865361,
+      "error": "HTTP Error 503: Service Unavailable"
+    },
+    {
+      "pass": 1,
+      "case_id": "ts-bug-02",
+      "label": "buggy",
+      "api_success": false,
+      "latency_seconds": 0.04447449999861419,
+      "error": "HTTP Error 503: Service Unavailable"
+    },
+    {
+      "pass": 1,
+      "case_id": "java-bug-01",
+      "label": "buggy",
+      "api_success": false,
+      "latency_seconds": 0.038045499997679144,
+      "error": "HTTP Error 503: Service Unavailable"
+    },
+    {
+      "pass": 1,
+      "case_id": "java-bug-02",
+      "label": "buggy",
+      "api_success": false,
+      "latency_seconds": 0.06241690000751987,
+      "error": "HTTP Error 503: Service Unavailable"
+    },
+    {
+      "pass": 1,
+      "case_id": "cpp-bug-01",
+      "label": "buggy",
+      "api_success": false,
+      "latency_seconds": 0.052210800000466406,
+      "error": "HTTP Error 503: Service Unavailable"
+    },
+    {
+      "pass": 1,
+      "case_id": "go-bug-01",
+      "label": "buggy",
+      "api_success": false,
+      "latency_seconds": 0.05190760002005845,
+      "error": "HTTP Error 503: Service Unavailable"
+    },
+    {
+      "pass": 1,
+      "case_id": "py-bug-08",
+      "label": "buggy",
+      "api_success": false,
+      "latency_seconds": 0.05024109996156767,
+      "error": "HTTP Error 503: Service Unavailable"
+    },
+    {
+      "pass": 1,
+      "case_id": "py-correct-01",
+      "label": "correct",
+      "api_success": false,
+      "latency_seconds": 0.06044819997623563,
+      "error": "HTTP Error 503: Service Unavailable"
+    },
+    {
+      "pass": 1,
+      "case_id": "py-correct-02",
+      "label": "correct",
+      "api_success": false,
+      "latency_seconds": 0.0370835000067018,
+      "error": "HTTP Error 503: Service Unavailable"
+    },
+    {
+      "pass": 1,
+      "case_id": "py-correct-03",
+      "label": "correct",
+      "api_success": false,
+      "latency_seconds": 0.04222320002736524,
+      "error": "HTTP Error 503: Service Unavailable"
+    },
+    {
+      "pass": 1,
+      "case_id": "js-correct-01",
+      "label": "correct",
+      "api_success": false,
+      "latency_seconds": 0.03170529997441918,
+      "error": "HTTP Error 503: Service Unavailable"
+    },
+    {
+      "pass": 1,
+      "case_id": "js-correct-02",
+      "label": "correct",
+      "api_success": false,
+      "latency_seconds": 0.061405799991916865,
+      "error": "HTTP Error 503: Service Unavailable"
+    },
+    {
+      "pass": 1,
+      "case_id": "ts-correct-01",
+      "label": "correct",
+      "api_success": false,
+      "latency_seconds": 0.03612879995489493,
+      "error": "HTTP Error 503: Service Unavailable"
+    },
+    {
+      "pass": 1,
+      "case_id": "java-correct-01",
+      "label": "correct",
+      "api_success": false,
+      "latency_seconds": 0.05610500002512708,
+      "error": "HTTP Error 503: Service Unavailable"
+    },
+    {
+      "pass": 1,
+      "case_id": "java-correct-02",
+      "label": "correct",
+      "api_success": false,
+      "latency_seconds": 0.03978120000101626,
+      "error": "HTTP Error 503: Service Unavailable"
+    },
+    {
+      "pass": 1,
+      "case_id": "cpp-correct-01",
+      "label": "correct",
+      "api_success": false,
+      "latency_seconds": 0.032896800024900585,
+      "error": "HTTP Error 503: Service Unavailable"
+    },
+    {
+      "pass": 1,
+      "case_id": "go-correct-01",
+      "label": "correct",
+      "api_success": false,
+      "latency_seconds": 0.03765030001522973,
+      "error": "HTTP Error 503: Service Unavailable"
+    },
+    {
+      "pass": 1,
+      "case_id": "go-correct-02",
+      "label": "correct",
+      "api_success": false,
+      "latency_seconds": 0.03545490000396967,
+      "error": "HTTP Error 503: Service Unavailable"
+    },
+    {
+      "pass": 2,
+      "case_id": "py-bug-01",
+      "label": "buggy",
+      "api_success": false,
+      "latency_seconds": 0.05808909999905154,
+      "error": "HTTP Error 503: Service Unavailable"
+    },
+    {
+      "pass": 2,
+      "case_id": "py-bug-02",
+      "label": "buggy",
+      "api_success": false,
+      "latency_seconds": 0.03780609997920692,
+      "error": "HTTP Error 503: Service Unavailable"
+    },
+    {
+      "pass": 2,
+      "case_id": "py-bug-03",
+      "label": "buggy",
+      "api_success": false,
+      "latency_seconds": 0.0330989999929443,
+      "error": "HTTP Error 503: Service Unavailable"
+    },
+    {
+      "pass": 2,
+      "case_id": "py-bug-04",
+      "label": "buggy",
+      "api_success": false,
+      "latency_seconds": 0.037391699966974556,
+      "error": "HTTP Error 503: Service Unavailable"
+    },
+    {
+      "pass": 2,
+      "case_id": "py-bug-05",
+      "label": "buggy",
+      "api_success": false,
+      "latency_seconds": 0.033083499991334975,
+      "error": "HTTP Error 503: Service Unavailable"
+    },
+    {
+      "pass": 2,
+      "case_id": "py-bug-06",
+      "label": "buggy",
+      "api_success": false,
+      "latency_seconds": 0.04165049997391179,
+      "error": "HTTP Error 503: Service Unavailable"
+    },
+    {
+      "pass": 2,
+      "case_id": "py-bug-07",
+      "label": "buggy",
+      "api_success": false,
+      "latency_seconds": 0.04485379997640848,
+      "error": "HTTP Error 503: Service Unavailable"
+    },
+    {
+      "pass": 2,
+      "case_id": "js-bug-01",
+      "label": "buggy",
+      "api_success": false,
+      "latency_seconds": 0.042580700013786554,
+      "error": "HTTP Error 503: Service Unavailable"
+    },
+    {
+      "pass": 2,
+      "case_id": "js-bug-02",
+      "label": "buggy",
+      "api_success": false,
+      "latency_seconds": 0.03600889997323975,
+      "error": "HTTP Error 503: Service Unavailable"
+    },
+    {
+      "pass": 2,
+      "case_id": "js-bug-03",
+      "label": "buggy",
+      "api_success": false,
+      "latency_seconds": 0.05200590001186356,
+      "error": "HTTP Error 503: Service Unavailable"
+    },
+    {
+      "pass": 2,
+      "case_id": "js-bug-04",
+      "label": "buggy",
+      "api_success": false,
+      "latency_seconds": 0.04370270000072196,
+      "error": "HTTP Error 503: Service Unavailable"
+    },
+    {
+      "pass": 2,
+      "case_id": "js-bug-05",
+      "label": "buggy",
+      "api_success": false,
+      "latency_seconds": 0.03289899998344481,
+      "error": "HTTP Error 503: Service Unavailable"
+    },
+    {
+      "pass": 2,
+      "case_id": "js-bug-06",
+      "label": "buggy",
+      "api_success": false,
+      "latency_seconds": 0.03874280001036823,
+      "error": "HTTP Error 503: Service Unavailable"
+    },
+    {
+      "pass": 2,
+      "case_id": "ts-bug-01",
+      "label": "buggy",
+      "api_success": false,
+      "latency_seconds": 0.050621200003661215,
+      "error": "HTTP Error 503: Service Unavailable"
+    },
+    {
+      "pass": 2,
+      "case_id": "ts-bug-02",
+      "label": "buggy",
+      "api_success": false,
+      "latency_seconds": 0.04026869998779148,
+      "error": "HTTP Error 503: Service Unavailable"
+    },
+    {
+      "pass": 2,
+      "case_id": "java-bug-01",
+      "label": "buggy",
+      "api_success": false,
+      "latency_seconds": 0.03693659999407828,
+      "error": "HTTP Error 503: Service Unavailable"
+    },
+    {
+      "pass": 2,
+      "case_id": "java-bug-02",
+      "label": "buggy",
+      "api_success": false,
+      "latency_seconds": 0.04449299996485934,
+      "error": "HTTP Error 503: Service Unavailable"
+    },
+    {
+      "pass": 2,
+      "case_id": "cpp-bug-01",
+      "label": "buggy",
+      "api_success": false,
+      "latency_seconds": 0.03925820003496483,
+      "error": "HTTP Error 503: Service Unavailable"
+    },
+    {
+      "pass": 2,
+      "case_id": "go-bug-01",
+      "label": "buggy",
+      "api_success": false,
+      "latency_seconds": 0.03693030000431463,
+      "error": "HTTP Error 503: Service Unavailable"
+    },
+    {
+      "pass": 2,
+      "case_id": "py-bug-08",
+      "label": "buggy",
+      "api_success": false,
+      "latency_seconds": 0.04020599997602403,
+      "error": "HTTP Error 503: Service Unavailable"
+    },
+    {
+      "pass": 2,
+      "case_id": "py-correct-01",
+      "label": "correct",
+      "api_success": false,
+      "latency_seconds": 0.03306200000224635,
+      "error": "HTTP Error 503: Service Unavailable"
+    },
+    {
+      "pass": 2,
+      "case_id": "py-correct-02",
+      "label": "correct",
+      "api_success": false,
+      "latency_seconds": 0.03723399998852983,
+      "error": "HTTP Error 503: Service Unavailable"
+    },
+    {
+      "pass": 2,
+      "case_id": "py-correct-03",
+      "label": "correct",
+      "api_success": false,
+      "latency_seconds": 0.03477959998417646,
+      "error": "HTTP Error 503: Service Unavailable"
+    },
+    {
+      "pass": 2,
+      "case_id": "js-correct-01",
+      "label": "correct",
+      "api_success": false,
+      "latency_seconds": 0.0387341000023298,
+      "error": "HTTP Error 503: Service Unavailable"
+    },
+    {
+      "pass": 2,
+      "case_id": "js-correct-02",
+      "label": "correct",
+      "api_success": false,
+      "latency_seconds": 0.05092149996198714,
+      "error": "HTTP Error 503: Service Unavailable"
+    },
+    {
+      "pass": 2,
+      "case_id": "ts-correct-01",
+      "label": "correct",
+      "api_success": false,
+      "latency_seconds": 0.03930119995493442,
+      "error": "HTTP Error 503: Service Unavailable"
+    },
+    {
+      "pass": 2,
+      "case_id": "java-correct-01",
+      "label": "correct",
+      "api_success": false,
+      "latency_seconds": 0.043816199991852045,
+      "error": "HTTP Error 503: Service Unavailable"
+    },
+    {
+      "pass": 2,
+      "case_id": "java-correct-02",
+      "label": "correct",
+      "api_success": false,
+      "latency_seconds": 0.04559890000382438,
+      "error": "HTTP Error 503: Service Unavailable"
+    },
+    {
+      "pass": 2,
+      "case_id": "cpp-correct-01",
+      "label": "correct",
+      "api_success": false,
+      "latency_seconds": 0.04765689995838329,
+      "error": "HTTP Error 503: Service Unavailable"
+    },
+    {
+      "pass": 2,
+      "case_id": "go-correct-01",
+      "label": "correct",
+      "api_success": false,
+      "latency_seconds": 0.037914799991995096,
+      "error": "HTTP Error 503: Service Unavailable"
+    },
+    {
+      "pass": 2,
+      "case_id": "go-correct-02",
+      "label": "correct",
+      "api_success": false,
+      "latency_seconds": 0.054975799983367324,
+      "error": "HTTP Error 503: Service Unavailable"
+    },
+    {
+      "pass": 3,
+      "case_id": "py-bug-01",
+      "label": "buggy",
+      "api_success": false,
+      "latency_seconds": 0.04103329998906702,
+      "error": "HTTP Error 503: Service Unavailable"
+    },
+    {
+      "pass": 3,
+      "case_id": "py-bug-02",
+      "label": "buggy",
+      "api_success": false,
+      "latency_seconds": 0.05558549996931106,
+      "error": "HTTP Error 503: Service Unavailable"
+    },
+    {
+      "pass": 3,
+      "case_id": "py-bug-03",
+      "label": "buggy",
+      "api_success": false,
+      "latency_seconds": 0.03165860002627596,
+      "error": "HTTP Error 503: Service Unavailable"
+    },
+    {
+      "pass": 3,
+      "case_id": "py-bug-04",
+      "label": "buggy",
+      "api_success": false,
+      "latency_seconds": 0.03699819999746978,
+      "error": "HTTP Error 503: Service Unavailable"
+    },
+    {
+      "pass": 3,
+      "case_id": "py-bug-05",
+      "label": "buggy",
+      "api_success": false,
+      "latency_seconds": 0.031653699988964945,
+      "error": "HTTP Error 503: Service Unavailable"
+    },
+    {
+      "pass": 3,
+      "case_id": "py-bug-06",
+      "label": "buggy",
+      "api_success": false,
+      "latency_seconds": 0.03675829997519031,
+      "error": "HTTP Error 503: Service Unavailable"
+    },
+    {
+      "pass": 3,
+      "case_id": "py-bug-07",
+      "label": "buggy",
+      "api_success": false,
+      "latency_seconds": 0.03457300004083663,
+      "error": "HTTP Error 503: Service Unavailable"
+    },
+    {
+      "pass": 3,
+      "case_id": "js-bug-01",
+      "label": "buggy",
+      "api_success": false,
+      "latency_seconds": 0.06364349997602403,
+      "error": "HTTP Error 503: Service Unavailable"
+    },
+    {
+      "pass": 3,
+      "case_id": "js-bug-02",
+      "label": "buggy",
+      "api_success": false,
+      "latency_seconds": 0.04166590003296733,
+      "error": "HTTP Error 503: Service Unavailable"
+    },
+    {
+      "pass": 3,
+      "case_id": "js-bug-03",
+      "label": "buggy",
+      "api_success": false,
+      "latency_seconds": 0.03625479998299852,
+      "error": "HTTP Error 503: Service Unavailable"
+    },
+    {
+      "pass": 3,
+      "case_id": "js-bug-04",
+      "label": "buggy",
+      "api_success": false,
+      "latency_seconds": 0.044726000051014125,
+      "error": "HTTP Error 503: Service Unavailable"
+    },
+    {
+      "pass": 3,
+      "case_id": "js-bug-05",
+      "label": "buggy",
+      "api_success": false,
+      "latency_seconds": 0.03809089999413118,
+      "error": "HTTP Error 503: Service Unavailable"
+    },
+    {
+      "pass": 3,
+      "case_id": "js-bug-06",
+      "label": "buggy",
+      "api_success": false,
+      "latency_seconds": 0.03484900004696101,
+      "error": "HTTP Error 503: Service Unavailable"
+    },
+    {
+      "pass": 3,
+      "case_id": "ts-bug-01",
+      "label": "buggy",
+      "api_success": false,
+      "latency_seconds": 0.048355999984778464,
+      "error": "HTTP Error 503: Service Unavailable"
+    },
+    {
+      "pass": 3,
+      "case_id": "ts-bug-02",
+      "label": "buggy",
+      "api_success": false,
+      "latency_seconds": 0.05586199997924268,
+      "error": "HTTP Error 503: Service Unavailable"
+    },
+    {
+      "pass": 3,
+      "case_id": "java-bug-01",
+      "label": "buggy",
+      "api_success": false,
+      "latency_seconds": 0.04294549999758601,
+      "error": "HTTP Error 503: Service Unavailable"
+    },
+    {
+      "pass": 3,
+      "case_id": "java-bug-02",
+      "label": "buggy",
+      "api_success": false,
+      "latency_seconds": 0.0587202999740839,
+      "error": "HTTP Error 503: Service Unavailable"
+    },
+    {
+      "pass": 3,
+      "case_id": "cpp-bug-01",
+      "label": "buggy",
+      "api_success": false,
+      "latency_seconds": 0.061159799981396645,
+      "error": "HTTP Error 503: Service Unavailable"
+    },
+    {
+      "pass": 3,
+      "case_id": "go-bug-01",
+      "label": "buggy",
+      "api_success": false,
+      "latency_seconds": 0.03776569996261969,
+      "error": "HTTP Error 503: Service Unavailable"
+    },
+    {
+      "pass": 3,
+      "case_id": "py-bug-08",
+      "label": "buggy",
+      "api_success": false,
+      "latency_seconds": 0.032893700001295656,
+      "error": "HTTP Error 503: Service Unavailable"
+    },
+    {
+      "pass": 3,
+      "case_id": "py-correct-01",
+      "label": "correct",
+      "api_success": false,
+      "latency_seconds": 0.038855899998452514,
+      "error": "HTTP Error 503: Service Unavailable"
+    },
+    {
+      "pass": 3,
+      "case_id": "py-correct-02",
+      "label": "correct",
+      "api_success": false,
+      "latency_seconds": 0.05649489996721968,
+      "error": "HTTP Error 503: Service Unavailable"
+    },
+    {
+      "pass": 3,
+      "case_id": "py-correct-03",
+      "label": "correct",
+      "api_success": false,
+      "latency_seconds": 0.03799690003506839,
+      "error": "HTTP Error 503: Service Unavailable"
+    },
+    {
+      "pass": 3,
+      "case_id": "js-correct-01",
+      "label": "correct",
+      "api_success": false,
+      "latency_seconds": 0.03249499999219552,
+      "error": "HTTP Error 503: Service Unavailable"
+    },
+    {
+      "pass": 3,
+      "case_id": "js-correct-02",
+      "label": "correct",
+      "api_success": false,
+      "latency_seconds": 0.03817069996148348,
+      "error": "HTTP Error 503: Service Unavailable"
+    },
+    {
+      "pass": 3,
+      "case_id": "ts-correct-01",
+      "label": "correct",
+      "api_success": false,
+      "latency_seconds": 0.03941189998295158,
+      "error": "HTTP Error 503: Service Unavailable"
+    },
+    {
+      "pass": 3,
+      "case_id": "java-correct-01",
+      "label": "correct",
+      "api_success": false,
+      "latency_seconds": 0.0418787999660708,
+      "error": "HTTP Error 503: Service Unavailable"
+    },
+    {
+      "pass": 3,
+      "case_id": "java-correct-02",
+      "label": "correct",
+      "api_success": false,
+      "latency_seconds": 0.0476693999953568,
+      "error": "HTTP Error 503: Service Unavailable"
+    },
+    {
+      "pass": 3,
+      "case_id": "cpp-correct-01",
+      "label": "correct",
+      "api_success": false,
+      "latency_seconds": 0.036572700017131865,
+      "error": "HTTP Error 503: Service Unavailable"
+    },
+    {
+      "pass": 3,
+      "case_id": "go-correct-01",
+      "label": "correct",
+      "api_success": false,
+      "latency_seconds": 0.04188959999009967,
+      "error": "HTTP Error 503: Service Unavailable"
+    },
+    {
+      "pass": 3,
+      "case_id": "go-correct-02",
+      "label": "correct",
+      "api_success": false,
+      "latency_seconds": 0.044380499981343746,
+      "error": "HTTP Error 503: Service Unavailable"
+    }
+  ]
+}

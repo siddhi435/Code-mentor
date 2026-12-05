@@ -1,0 +1,1262 @@
+{
+  "summary": {
+    "attempts": 31,
+    "api_success_rate": 0.967741935483871,
+    "issue_recall": 0.85,
+    "finding_precision": 0.68,
+    "false_positive_rate_bug_cases": 0.3,
+    "correct_code_false_positive_rate": 0.2,
+    "latency_median_seconds": 1.9565867999917828,
+    "latency_p95_seconds": 10.234189600043464,
+    "hint_usefulness": "not rated; requires human review"
+  },
+  "records": [
+    {
+      "pass": 2,
+      "case_id": "py-bug-01",
+      "label": "buggy",
+      "api_success": true,
+      "latency_seconds": 1.9078195999609306,
+      "response": {
+        "overview": "The submitted code attempts to calculate the arithmetic mean of a list by dividing the sum of the elements by the number of elements. While this works for populated lists, it needs to handle a specific edge case mentioned in your task.",
+        "strengths": [
+          "The function is concise and correctly uses built-in Python functions like sum() and len().",
+          "The function name and parameter name are clear and descriptive."
+        ],
+        "findings": [
+          {
+            "location": "Line 2",
+            "category": "Bug risk",
+            "title": "Handling empty lists",
+            "explanation": "In Python, dividing by zero raises a ZeroDivisionError. If the input list is empty, the length will be zero.",
+            "guiding_question": "What happens to the division operation if the input list contains no elements?",
+            "hint": "Consider checking the length of the list before performing the division."
+          }
+        ],
+        "next_step": "Think about how you can check if the list is empty before performing the calculation and decide what value should be returned in that case.",
+        "id": "9c5842de909a4f8ab93c85dd01fecb3e",
+        "task": "Return the arithmetic mean; the list may be empty.",
+        "language": "Python",
+        "code": "def mean(xs):\n    return sum(xs) / len(xs)",
+        "asked_at": "2026-11-29T07:10:16.691555+00:00",
+        "demo": false
+      },
+      "score": {
+        "true_positive": 1,
+        "false_negative": 0,
+        "false_positive": 0,
+        "finding_count": 1,
+        "has_findings": true,
+        "issue_matches": [
+          {
+            "concept": "empty input causes division by zero",
+            "matched": true,
+            "finding_index": 0
+          }
+        ]
+      }
+    },
+    {
+      "pass": 2,
+      "case_id": "py-bug-02",
+      "label": "buggy",
+      "api_success": true,
+      "latency_seconds": 1.974174699978903,
+      "response": {
+        "overview": "Great start on solving this problem! You have set up a clear iteration loop to check every element in the sequence. Let's look closely at how the initial value affects negative numbers and empty inputs.",
+        "strengths": [
+          "Clean and readable loop structure to inspect each item.",
+          "Correct use of conditional comparison to update the maximum value."
+        ],
+        "findings": [
+          {
+            "location": "Line 2",
+            "category": "Bug risk",
+            "title": "Initial value assumption",
+            "explanation": "Initializing a tracker variable like 'best' to zero assumes that all numbers in the input collection are greater than or equal to zero. If every number in the input is negative, zero is not actually part of the collection.",
+            "guiding_question": "What happens if the input list contains only negative numbers, such as [-5, -2, -10]?",
+            "hint": "Consider what value could represent the absence of a best choice or a more universally safe starting point."
+          },
+          {
+            "location": "Line 6",
+            "category": "Logic",
+            "title": "Handling empty inputs",
+            "explanation": "The task specifies that the function should return None when there are no values provided in the collection. Currently, an empty list will cause the function to return the initial value instead of None.",
+            "guiding_question": "How does your function behave when you pass an empty list ([], and what does the requirement ask for in that case?",
+            "hint": "You might want to check the length of the collection or use a conditional check before looping."
+          }
+        ],
+        "next_step": "Try running your function with a list of all negative numbers and an empty list to observe the current output, then consider how to adjust your initialization step.",
+        "id": "0ca98bdcee234a31a5f9762976ff2a1f",
+        "task": "Return the largest value, or None when there are no values.",
+        "language": "Python",
+        "code": "def largest(xs):\n    best = 0\n    for x in xs:\n        if x > best:\n            best = x\n    return best",
+        "asked_at": "2026-11-29T07:10:22.669594+00:00",
+        "demo": false
+      },
+      "score": {
+        "true_positive": 1,
+        "false_negative": 0,
+        "false_positive": 1,
+        "finding_count": 2,
+        "has_findings": true,
+        "issue_matches": [
+          {
+            "concept": "initializing maximum to zero fails for all-negative inputs",
+            "matched": true,
+            "finding_index": 0
+          }
+        ]
+      }
+    },
+    {
+      "pass": 2,
+      "case_id": "py-bug-03",
+      "label": "buggy",
+      "api_success": true,
+      "latency_seconds": 1.4739803000120446,
+      "response": {
+        "overview": "Great job setting up the function and using a loop with a list to collect your results! You are very close to achieving the goal.",
+        "strengths": [
+          "Clean function definition with a descriptive name",
+          "Proper initialization of the result list",
+          "Correct use of a for loop to iterate over the input elements"
+        ],
+        "findings": [
+          {
+            "location": "Line 4",
+            "category": "Logic",
+            "title": "Checking for even numbers",
+            "explanation": "In Python, the modulo operator (%) returns the remainder of a division. When dividing any integer by 2, the remainder can help determine if the number is even or odd.",
+            "guiding_question": "What remainder does an even number leave when divided by 2 compared to an odd number?",
+            "hint": "Check what value the condition is currently comparing against."
+          }
+        ],
+        "next_step": "Consider testing your function with a list of mixed numbers and verify which ones are being added to the result list.",
+        "id": "b6df3b9dc0004c32ac40b78a576484fc",
+        "task": "Return all even numbers from the input.",
+        "language": "Python",
+        "code": "def evens(xs):\n    result = []\n    for x in xs:\n        if x % 2 == 1:\n            result.append(x)\n    return result",
+        "asked_at": "2026-11-29T07:10:28.153037+00:00",
+        "demo": false
+      },
+      "score": {
+        "true_positive": 1,
+        "false_negative": 0,
+        "false_positive": 0,
+        "finding_count": 1,
+        "has_findings": true,
+        "issue_matches": [
+          {
+            "concept": "odd/even condition is reversed",
+            "matched": true,
+            "finding_index": 0
+          }
+        ]
+      }
+    },
+    {
+      "pass": 2,
+      "case_id": "py-bug-04",
+      "label": "buggy",
+      "api_success": true,
+      "latency_seconds": 2.1229728999896906,
+      "response": {
+        "overview": "You are on the right track by using the list's built-in removal method, but there is a detail to consider regarding how positions are indexed in Python.",
+        "strengths": [
+          "You correctly identified the need to use a method that both removes and returns an item from the list."
+        ],
+        "findings": [
+          {
+            "location": "Line 2",
+            "category": "Bug risk",
+            "title": "List index out of range",
+            "explanation": "In Python, lists are zero-indexed, meaning the last item is at an index one less than the total length of the list.",
+            "guiding_question": "What index does len(items) evaluate to on a list with three items, and does that index exist?",
+            "hint": "Consider the highest valid index for a list of a given length."
+          }
+        ],
+        "next_step": "Review how list indices relate to the length of a list, or check how the pop method behaves when no index is specified.",
+        "id": "4af47234e441463283acaffab1a999d9",
+        "task": "Remove and return the final item if one exists.",
+        "language": "Python",
+        "code": "def remove_last(items):\n    return items.pop(len(items))",
+        "asked_at": "2026-11-29T07:10:34.290698+00:00",
+        "demo": false
+      },
+      "score": {
+        "true_positive": 1,
+        "false_negative": 0,
+        "false_positive": 0,
+        "finding_count": 1,
+        "has_findings": true,
+        "issue_matches": [
+          {
+            "concept": "last index is out of range",
+            "matched": true,
+            "finding_index": 0
+          }
+        ]
+      }
+    },
+    {
+      "pass": 2,
+      "case_id": "py-bug-05",
+      "label": "buggy",
+      "api_success": true,
+      "latency_seconds": 2.4157058999990113,
+      "response": {
+        "overview": "Great job implementing a counting function using a standard loop and accumulator pattern! The structure is clean and very easy to follow.",
+        "strengths": [
+          "Clean function signature and meaningful variable naming.",
+          "Proper use of a local accumulator variable to track the count."
+        ],
+        "findings": [
+          {
+            "location": "Line 4",
+            "category": "Bug risk",
+            "title": "Identity comparison versus equality",
+            "explanation": "In Python, the 'is' operator checks whether two variables point to the exact same object in memory, rather than checking if their values are equal.",
+            "guiding_question": "What happens if you search for a target value that has the same value as an item in the list, but is stored at a different memory location?",
+            "hint": "Consider using the equality operator instead of the identity operator when comparing values."
+          }
+        ],
+        "next_step": "Try testing your function with a list of numbers or strings where the target appears multiple times, and consider how equality comparison behaves compared to identity comparison.",
+        "id": "099bdf5a455c46f29f674bc3a86e2e29",
+        "task": "Count occurrences of target.",
+        "language": "Python",
+        "code": "def count(items, target):\n    total = 0\n    for item in items:\n        if item is target:\n            total += 1\n    return total",
+        "asked_at": "2026-11-29T07:10:40.708682+00:00",
+        "demo": false
+      },
+      "score": {
+        "true_positive": 1,
+        "false_negative": 0,
+        "false_positive": 0,
+        "finding_count": 1,
+        "has_findings": true,
+        "issue_matches": [
+          {
+            "concept": "identity comparison used instead of equality",
+            "matched": true,
+            "finding_index": 0
+          }
+        ]
+      }
+    },
+    {
+      "pass": 2,
+      "case_id": "py-bug-06",
+      "label": "buggy",
+      "api_success": true,
+      "latency_seconds": 17.771257299988065,
+      "response": {
+        "overview": "You are on the right track by thinking about sorting a list, but there is a subtle difference between two ways Python handles sorting.",
+        "strengths": [
+          "You correctly identified the function name and the parameter needed for the task."
+        ],
+        "findings": [
+          {
+            "location": "Line 2",
+            "category": "Logic",
+            "title": "Sorting in place versus returning a new copy",
+            "explanation": "Python lists have built-in methods that modify the original list directly rather than creating a new one, and some methods perform the sorting in place and evaluate to a special non-list value.",
+            "guiding_question": "What value does the built-in list sorting method actually evaluate to when it is called?",
+            "hint": "Check what is returned when you call that method on a list."
+          }
+        ],
+        "next_step": "Look up the difference between the list method that modifies in place and the built-in function that creates a new sorted list.",
+        "id": "38da18d8f75e41c89dbf03d0deba9fc7",
+        "task": "Return a new list with the values sorted ascending.",
+        "language": "Python",
+        "code": "def sorted_copy(items):\n    return items.sort()",
+        "asked_at": "2026-11-29T07:11:02.480058+00:00",
+        "demo": false
+      },
+      "score": {
+        "true_positive": 1,
+        "false_negative": 0,
+        "false_positive": 0,
+        "finding_count": 1,
+        "has_findings": true,
+        "issue_matches": [
+          {
+            "concept": "sort mutates list and returns None",
+            "matched": true,
+            "finding_index": 0
+          }
+        ]
+      }
+    },
+    {
+      "pass": 2,
+      "case_id": "py-bug-07",
+      "label": "buggy",
+      "api_success": true,
+      "latency_seconds": 7.131806900026277,
+      "response": {
+        "overview": "The function correctly checks for the presence of the word 'cat' using the 'in' operator, but splitting the text into a list of words might behave unexpectedly depending on punctuation or capitalization in the input.",
+        "strengths": [
+          "Clean and concise implementation structure",
+          "Uses Pythonic built-in operators like 'in'"
+        ],
+        "findings": [
+          {
+            "location": "Line 2",
+            "category": "Bug risk",
+            "title": "Handling punctuation attached to words",
+            "explanation": "When text.split() separates words by spaces, any punctuation attached directly to the word 'cat' (such as 'cat.' or 'cat!') becomes part of the token, which can affect exact-match lookups.",
+            "guiding_question": "What happens to the search if the text contains 'cat.' with a period right after it?",
+            "hint": "Consider how punctuation marks might be attached to words in natural language text."
+          },
+          {
+            "location": "Line 2",
+            "category": "Bug risk",
+            "title": "Case sensitivity in text matching",
+            "explanation": "String comparisons and membership checks in Python are case-sensitive, meaning 'Cat' or 'CAT' will not match the lowercase string 'cat'.",
+            "guiding_question": "How does the function behave if the input text contains 'Cat' with an uppercase letter?",
+            "hint": "Think about string methods that can normalize text to a consistent case before checking it."
+          }
+        ],
+        "next_step": "Try testing your function with strings that include uppercase letters and surrounding punctuation to see how it handles those edge cases.",
+        "id": "fbe04572edab4ddcbe27becb87873af1",
+        "task": "Return true if the text contains the word cat.",
+        "language": "Python",
+        "code": "def has_cat(text):\n    return 'cat' in text.split()",
+        "asked_at": "2026-11-29T07:11:13.622417+00:00",
+        "demo": false
+      },
+      "score": {
+        "true_positive": 1,
+        "false_negative": 0,
+        "false_positive": 1,
+        "finding_count": 2,
+        "has_findings": true,
+        "issue_matches": [
+          {
+            "concept": "case-sensitive matching misses uppercase variants",
+            "matched": true,
+            "finding_index": 1
+          }
+        ]
+      }
+    },
+    {
+      "pass": 2,
+      "case_id": "js-bug-01",
+      "label": "buggy",
+      "api_success": true,
+      "latency_seconds": 1.6981558999978006,
+      "response": {
+        "overview": "You have set up a great accumulator pattern using a loop and a sum variable to go through the items.",
+        "strengths": [
+          "Good use of a running total variable to accumulate the result.",
+          "Clear function structure for calculating the total price."
+        ],
+        "findings": [
+          {
+            "location": "Line 3",
+            "category": "Bug risk",
+            "title": "Loop boundary condition",
+            "explanation": "Arrays in JavaScript are zero-indexed, meaning the last element is at an index one less than the length of the array.",
+            "guiding_question": "What happens to your loop condition when the index reaches a value equal to the length of the array?",
+            "hint": "Check how your loop relates to the very last index of the array."
+          }
+        ],
+        "next_step": "Consider what happens when the loop accesses an index that does not exist in the items array and try testing your function with an array of a single item.",
+        "id": "5302c4c5cb7143878eda0541434bf75a",
+        "task": "Return the total price of all items.",
+        "language": "JavaScript",
+        "code": "function total(items) {\n  let sum = 0;\n  for (var i = 0; i <= items.length; i++) {\n    sum += items[i].price;\n  }\n  return sum;\n}",
+        "asked_at": "2026-11-29T07:11:19.323059+00:00",
+        "demo": false
+      },
+      "score": {
+        "true_positive": 0,
+        "false_negative": 1,
+        "false_positive": 1,
+        "finding_count": 1,
+        "has_findings": true,
+        "issue_matches": [
+          {
+            "concept": "loop runs one past the final index",
+            "matched": false,
+            "finding_index": null
+          }
+        ]
+      }
+    },
+    {
+      "pass": 2,
+      "case_id": "js-bug-02",
+      "label": "buggy",
+      "api_success": true,
+      "latency_seconds": 1.595022599969525,
+      "response": {
+        "overview": "Great effort on tackling this array uniqueness problem using the forEach method and an accumulator array. There is just a small detail in how index checking works that we can look into together.",
+        "strengths": [
+          "Clean and readable function structure with appropriate use of a helper array.",
+          "Good application of the forEach loop to iterate through the input collection."
+        ],
+        "findings": [
+          {
+            "location": "Line 4",
+            "category": "Logic",
+            "title": "Checking array index presence",
+            "explanation": "The indexOf method returns a specific numerical position when an item is found, and a negative number when it is missing.",
+            "guiding_question": "What does indexOf return when an item is not found in the array, and at which index does the very first item sit?",
+            "hint": "Check what value indexOf returns for items that are not yet in your result array versus those located at the start."
+          }
+        ],
+        "next_step": "Consider testing your function with a small array of numbers and console.logging the return value of indexOf for each step to see how it behaves.",
+        "id": "b7d06a14b33a47e0864cc19252e63861",
+        "task": "Return the unique values from the array.",
+        "language": "JavaScript",
+        "code": "function unique(values) {\n  const result = [];\n  values.forEach(value => {\n    if (result.indexOf(value) > 0) result.push(value);\n  });\n  return result;\n}",
+        "asked_at": "2026-11-29T07:11:24.902919+00:00",
+        "demo": false
+      },
+      "score": {
+        "true_positive": 1,
+        "false_negative": 0,
+        "false_positive": 0,
+        "finding_count": 1,
+        "has_findings": true,
+        "issue_matches": [
+          {
+            "concept": "indexOf returns zero for an existing first element and minus one for missing",
+            "matched": true,
+            "finding_index": 0
+          }
+        ]
+      }
+    },
+    {
+      "pass": 2,
+      "case_id": "js-bug-03",
+      "label": "buggy",
+      "api_success": true,
+      "latency_seconds": 1.8664924000040628,
+      "response": {
+        "overview": "The code is concise and attempts to return a user's display name or a default value using the logical OR operator.",
+        "strengths": [
+          "The function is short and follows a clear naming convention.",
+          "It utilizes a concise JavaScript idiom to handle fallback values."
+        ],
+        "findings": [
+          {
+            "location": "Line 2",
+            "category": "Bug risk",
+            "title": "Handling falsy values",
+            "explanation": "The logical OR operator evaluates the left-hand side and returns the right-hand side if the left side is falsy. In JavaScript, empty strings, the number zero, and false are all considered falsy.",
+            "guiding_question": "What happens if a user's name is an empty string or if the user object passed in does not have a name property at all?",
+            "hint": "Consider whether an empty string should be treated as a valid display name or if you specifically want to check for undefined or null."
+          }
+        ],
+        "next_step": "Consider writing a small test case where the user object has an empty string for the name property to see how your function behaves.",
+        "id": "eb37e97a55c948b098914ad1e6cbba53",
+        "task": "Return the user's display name or Guest.",
+        "language": "JavaScript",
+        "code": "function displayName(user) {\n  return user.name || 'Guest';\n}",
+        "asked_at": "2026-11-29T07:11:30.787118+00:00",
+        "demo": false
+      },
+      "score": {
+        "true_positive": 1,
+        "false_negative": 0,
+        "false_positive": 0,
+        "finding_count": 1,
+        "has_findings": true,
+        "issue_matches": [
+          {
+            "concept": "valid empty string is replaced by fallback due to truthiness",
+            "matched": true,
+            "finding_index": 0
+          }
+        ]
+      }
+    },
+    {
+      "pass": 2,
+      "case_id": "js-bug-04",
+      "label": "buggy",
+      "api_success": true,
+      "latency_seconds": 2.119337900017854,
+      "response": {
+        "overview": "Great start on the function! You have the right idea about taking in the state and score, but let's take a closer look at how JavaScript handles objects and the goal of returning a 'copy'.",
+        "strengths": [
+          "The function name and parameters clearly match the requested task.",
+          "The syntax is clean and easy to read."
+        ],
+        "findings": [
+          {
+            "location": "Line 2",
+            "category": "Logic",
+            "title": "Mutating the original object",
+            "explanation": "In JavaScript, objects are passed by reference. When you modify a property directly on the parameter object, you are changing the original object rather than creating a separate copy.",
+            "guiding_question": "Does modifying 'state.score' directly create a new copy of the object, or does it change the original one passed into the function?",
+            "hint": "Look into ways to create a new object or shallow copy in JavaScript, such as using the spread operator."
+          }
+        ],
+        "next_step": "Try experimenting with how to create a new object that includes all the original properties plus the updated score, without modifying the original state parameter.",
+        "id": "f22e90727ff14f3c93aced3681e10244",
+        "task": "Return a copy of the object with the new score.",
+        "language": "JavaScript",
+        "code": "function setScore(state, score) {\n  state.score = score;\n  return state;\n}",
+        "asked_at": "2026-11-29T07:11:36.902356+00:00",
+        "demo": false
+      },
+      "score": {
+        "true_positive": 1,
+        "false_negative": 0,
+        "false_positive": 0,
+        "finding_count": 1,
+        "has_findings": true,
+        "issue_matches": [
+          {
+            "concept": "mutates the input object instead of returning an immutable copy",
+            "matched": true,
+            "finding_index": 0
+          }
+        ]
+      }
+    },
+    {
+      "pass": 2,
+      "case_id": "js-bug-05",
+      "label": "buggy",
+      "api_success": true,
+      "latency_seconds": 7.521065999986604,
+      "response": {
+        "overview": "Great effort on tackling this problem with array iteration! You are very close, but there is a small detail about how JavaScript handles return statements inside callbacks that is worth exploring.",
+        "strengths": [
+          "Clean and readable function structure.",
+          "Correct identification of the condition needed to check for non-positive numbers."
+        ],
+        "findings": [
+          {
+            "location": "Line 2",
+            "category": "Logic",
+            "title": "Callback return behavior",
+            "explanation": "In JavaScript, using a return statement inside a callback function passed to methods like forEach only exits the current iteration of the callback, not the outer function itself.",
+            "guiding_question": "When you return false inside the forEach callback on line 3, does it stop the entire allPositive function or just skip to the next item in the loop?",
+            "hint": "Consider which built-in array methods are designed to test elements and potentially stop early when a condition is met."
+          }
+        ],
+        "next_step": "Take a moment to review how array iteration methods like forEach handle return values, and see if another array method might be better suited for checking a condition across all elements.",
+        "id": "5cab229e2489441cbfcc3736162c2e33",
+        "task": "Return true when every value is positive.",
+        "language": "JavaScript",
+        "code": "function allPositive(values) {\n  values.forEach(value => {\n    if (value <= 0) return false;\n  });\n  return true;\n}",
+        "asked_at": "2026-11-29T07:11:48.435770+00:00",
+        "demo": false
+      },
+      "score": {
+        "true_positive": 1,
+        "false_negative": 0,
+        "false_positive": 0,
+        "finding_count": 1,
+        "has_findings": true,
+        "issue_matches": [
+          {
+            "concept": "return inside forEach does not exit the outer function",
+            "matched": true,
+            "finding_index": 0
+          }
+        ]
+      }
+    },
+    {
+      "pass": 2,
+      "case_id": "js-bug-06",
+      "label": "buggy",
+      "api_success": true,
+      "latency_seconds": 8.7405226000119,
+      "response": {
+        "overview": "The code attempts to calculate the sum of values using the reduce method, which is a great approach in JavaScript.",
+        "strengths": [
+          "Using the Array.prototype.reduce method is the idiomatic way to accumulate values in an array in JavaScript."
+        ],
+        "findings": [
+          {
+            "location": "Line 2",
+            "category": "Bug risk",
+            "title": "Missing initial value in reduce",
+            "explanation": "When you use the reduce method without providing an initial value as a second argument, reduce uses the first element of the array as the starting total and begins iterating from the second element. If the input array is empty, this causes a runtime error.",
+            "guiding_question": "What happens to your function if someone passes an empty array as the argument?",
+            "hint": "Consider providing a second argument to the reduce method to define a safe starting point."
+          }
+        ],
+        "next_step": "Try passing an empty array to your function to see how it behaves, and think about how you can provide a default starting value for the sum.",
+        "id": "028cd5b4bd5b45148e31e791cc005e3c",
+        "task": "Return the sum of the values.",
+        "language": "JavaScript",
+        "code": "function sum(values) {\n  return values.reduce((total, value) => total + value);\n}",
+        "asked_at": "2026-11-29T07:12:01.192770+00:00",
+        "demo": false
+      },
+      "score": {
+        "true_positive": 1,
+        "false_negative": 0,
+        "false_positive": 0,
+        "finding_count": 1,
+        "has_findings": true,
+        "issue_matches": [
+          {
+            "concept": "reduce without initial value throws on empty array",
+            "matched": true,
+            "finding_index": 0
+          }
+        ]
+      }
+    },
+    {
+      "pass": 2,
+      "case_id": "ts-bug-01",
+      "label": "buggy",
+      "api_success": true,
+      "latency_seconds": 2.7747081000125036,
+      "response": {
+        "overview": "The function correctly subtracts the birth year from the current year, providing a great starting point for calculating age.",
+        "strengths": [
+          "Clean and concise implementation using TypeScript types.",
+          "Correctly extracts the full year from the Date object."
+        ],
+        "findings": [
+          {
+            "location": "Line 2",
+            "category": "Logic",
+            "title": "Exact birthday consideration",
+            "explanation": "Subtracting only the years gives a general estimate, but it does not account for whether the person's birthday has occurred yet in the current year.",
+            "guiding_question": "What happens to the calculated age if a person's birthday is later in the year compared to the current date?",
+            "hint": "Consider comparing the month and day of the current date against the birth date."
+          }
+        ],
+        "next_step": "Think about how you might incorporate the current month and day to make the age calculation exact.",
+        "id": "ef5d79a5de864017be8a8090d249b72a",
+        "task": "Return a person's age in years.",
+        "language": "TypeScript",
+        "code": "function ageInYears(birthYear: number, now: Date): number {\n  return now.getFullYear() - birthYear;\n}",
+        "asked_at": "2026-11-29T07:12:07.969084+00:00",
+        "demo": false
+      },
+      "score": {
+        "true_positive": 1,
+        "false_negative": 0,
+        "false_positive": 0,
+        "finding_count": 1,
+        "has_findings": true,
+        "issue_matches": [
+          {
+            "concept": "does not account for whether birthday has occurred this year",
+            "matched": true,
+            "finding_index": 0
+          }
+        ]
+      }
+    },
+    {
+      "pass": 2,
+      "case_id": "ts-bug-02",
+      "label": "buggy",
+      "api_success": true,
+      "latency_seconds": 1.9775284000206739,
+      "response": {
+        "overview": "Great effort on writing a concise function to handle the middle name! Let us take a closer look at how the function handles optional values and its return type.",
+        "strengths": [
+          "You successfully accessed the property of the passed object.",
+          "You correctly used TypeScript to type the parameter object shape."
+        ],
+        "findings": [
+          {
+            "location": "Line 1",
+            "category": "Bug risk",
+            "title": "Return Type and Optional Properties",
+            "explanation": "The student's task states that the function should return an optional middle name or null, but the return type is currently strictly defined as string, and the input property is marked as optional.",
+            "guiding_question": "What happens if the passed object does not contain a middle property?",
+            "hint": "Check the function signature's return type and what value might actually be returned if the property is missing."
+          },
+          {
+            "location": "Line 2",
+            "category": "Bug risk",
+            "title": "Accessing Optional Properties Safely",
+            "explanation": "When working with properties that might not exist, attempting to call methods on them directly can lead to runtime errors if the value is undefined.",
+            "guiding_question": "How can you safely call toUpperCase only when a middle name is actually present?",
+            "hint": "Consider how you might check for the existence of the value before transforming it."
+          }
+        ],
+        "next_step": "Review how TypeScript handles optional types and think about how you can check if a value exists before calling string methods on it.",
+        "id": "8e5039d1751e49f9a32d5e3118e3c90e",
+        "task": "Return an optional middle name, or null.",
+        "language": "TypeScript",
+        "code": "function middleName(person: { middle?: string }): string {\n  return person.middle.toUpperCase();\n}",
+        "asked_at": "2026-11-29T07:12:13.962928+00:00",
+        "demo": false
+      },
+      "score": {
+        "true_positive": 1,
+        "false_negative": 0,
+        "false_positive": 1,
+        "finding_count": 2,
+        "has_findings": true,
+        "issue_matches": [
+          {
+            "concept": "optional property may be undefined before method call",
+            "matched": true,
+            "finding_index": 0
+          }
+        ]
+      }
+    },
+    {
+      "pass": 2,
+      "case_id": "java-bug-01",
+      "label": "buggy",
+      "api_success": true,
+      "latency_seconds": 1.9389989000046626,
+      "response": {
+        "overview": "You have written a concise method to compare two strings, which is a great start. However, Java handles strings a bit differently than some other types when it comes to comparison.",
+        "strengths": [
+          "The method signature and return type are correctly set up to answer a boolean question.",
+          "The code is extremely concise and easy to read."
+        ],
+        "findings": [
+          {
+            "location": "Line 2",
+            "category": "Logic",
+            "title": "Comparing object references instead of contents",
+            "explanation": "In Java, the '==' operator checks if two object references point to the exact same object in memory, rather than checking if their internal text characters are identical.",
+            "guiding_question": "What happens if you create two separate String objects with the exact same letters using the 'new' keyword; will '==' return true or false?",
+            "hint": "Look into built-in methods provided by the String class specifically designed for comparing text contents."
+          }
+        ],
+        "next_step": "Consider how Java objects are compared for equality and explore the available methods in the String class documentation.",
+        "id": "9790c9646a714a47a9e89a603ad8a690",
+        "task": "Check whether two strings have the same contents.",
+        "language": "Java",
+        "code": "boolean same(String a, String b) {\n    return a == b;\n}",
+        "asked_at": "2026-11-29T07:12:19.890219+00:00",
+        "demo": false
+      },
+      "score": {
+        "true_positive": 0,
+        "false_negative": 1,
+        "false_positive": 1,
+        "finding_count": 1,
+        "has_findings": true,
+        "issue_matches": [
+          {
+            "concept": "reference equality compares identity rather than string contents",
+            "matched": false,
+            "finding_index": null
+          }
+        ]
+      }
+    },
+    {
+      "pass": 2,
+      "case_id": "java-bug-02",
+      "label": "buggy",
+      "api_success": true,
+      "latency_seconds": 1.4885173999937251,
+      "response": {
+        "overview": "You wrote a concise method to calculate the average, but the result might not be what you expect when dealing with integers.",
+        "strengths": [
+          "The method signature uses the correct return type of double.",
+          "The logic cleanly adds the two numbers together."
+        ],
+        "findings": [
+          {
+            "location": "Line 2",
+            "category": "Bug risk",
+            "title": "Integer division",
+            "explanation": "In Java, when you divide two integers, the result is also an integer, which means any fractional part is dropped before it can be converted to a decimal.",
+            "guiding_question": "What happens when you divide an odd sum like 5 by 2 using integer division?",
+            "hint": "Consider how you can change one of the numbers in your expression to a floating-point type to force floating-point division."
+          }
+        ],
+        "next_step": "Try testing your method with odd inputs like 3 and 4, and observe the returned value.",
+        "id": "eb0b8db4ee2944838df93eab1afa56bd",
+        "task": "Return the average of the two integer scores as a decimal.",
+        "language": "Java",
+        "code": "double average(int a, int b) {\n    return (a + b) / 2;\n}",
+        "asked_at": "2026-11-29T07:12:25.391723+00:00",
+        "demo": false
+      },
+      "score": {
+        "true_positive": 1,
+        "false_negative": 0,
+        "false_positive": 0,
+        "finding_count": 1,
+        "has_findings": true,
+        "issue_matches": [
+          {
+            "concept": "integer division truncates before conversion to double",
+            "matched": true,
+            "finding_index": 0
+          }
+        ]
+      }
+    },
+    {
+      "pass": 2,
+      "case_id": "cpp-bug-01",
+      "label": "buggy",
+      "api_success": true,
+      "latency_seconds": 2.0461748000234365,
+      "response": {
+        "overview": "The code aims to safely return an element from a std::vector at a given index, returning a fallback value if the index is out of bounds.",
+        "strengths": [
+          "The function correctly uses a const reference for the vector to avoid unnecessary copying.",
+          "Using size_t for the index matches the return type of vector::size."
+        ],
+        "findings": [
+          {
+            "location": "Line 2",
+            "category": "Bug risk",
+            "title": "Index comparison boundary",
+            "explanation": "Vectors in C++ are zero-indexed, meaning the valid indices range from 0 up to size minus one.",
+            "guiding_question": "What is the highest valid index for a vector of size 3, and what does your condition allow when i equals 3?",
+            "hint": "Check how the maximum valid index relates to the size of the vector."
+          }
+        ],
+        "next_step": "Consider how vector indexing works with sizes and try testing your function with an index equal to the vector's size.",
+        "id": "cbe53e3e767b48db95452537b7c21147",
+        "task": "Return the element at index i if it exists.",
+        "language": "C++",
+        "code": "int get(const std::vector<int>& values, size_t i) {\n    if (i <= values.size()) return values[i];\n    return -1;\n}",
+        "asked_at": "2026-11-29T07:12:31.433996+00:00",
+        "demo": false
+      },
+      "score": {
+        "true_positive": 1,
+        "false_negative": 0,
+        "false_positive": 0,
+        "finding_count": 1,
+        "has_findings": true,
+        "issue_matches": [
+          {
+            "concept": "index equal to size is out of bounds",
+            "matched": true,
+            "finding_index": 0
+          }
+        ]
+      }
+    },
+    {
+      "pass": 2,
+      "case_id": "go-bug-01",
+      "label": "buggy",
+      "api_success": true,
+      "latency_seconds": 1.857847400009632,
+      "response": {
+        "overview": "The code attempts to return the first element of a slice, but it does not account for slices that have no elements.",
+        "strengths": [
+          "The function signature is clear and uses appropriate types for the input and output.",
+          "The function successfully uses slice indexing syntax."
+        ],
+        "findings": [
+          {
+            "location": "line 2",
+            "category": "Bug risk",
+            "title": "Index out of bounds on empty slice",
+            "explanation": "In Go, accessing an index of a slice that does not exist will cause a runtime panic. When the input slice is empty, trying to access the first element will crash the program.",
+            "guiding_question": "What happens if someone passes an empty slice (with a length of zero) into this function?",
+            "hint": "Check the length of the slice before attempting to access its elements."
+          }
+        ],
+        "next_step": "Consider how you can check the size of the input slice before accessing its elements to ensure your function meets the goal of returning an empty string when there are no tokens.",
+        "id": "110f71445df54ccf9e095f86dd326a36",
+        "task": "Return the first token, or an empty string when there are no tokens.",
+        "language": "Go",
+        "code": "func first(tokens []string) string {\n    return tokens[0]\n}",
+        "asked_at": "2026-11-29T07:12:37.289519+00:00",
+        "demo": false
+      },
+      "score": {
+        "true_positive": 1,
+        "false_negative": 0,
+        "false_positive": 0,
+        "finding_count": 1,
+        "has_findings": true,
+        "issue_matches": [
+          {
+            "concept": "empty slice access panics",
+            "matched": true,
+            "finding_index": 0
+          }
+        ]
+      }
+    },
+    {
+      "pass": 2,
+      "case_id": "py-bug-08",
+      "label": "buggy",
+      "api_success": true,
+      "latency_seconds": 7.890039300022181,
+      "response": {
+        "overview": "You have set up the loop and condition correctly to check each value, but there is a missing step when you actually find the value you want to return.",
+        "strengths": [
+          "The function signature and parameter names are clear.",
+          "Using a for loop to iterate through the sequence is the correct approach."
+        ],
+        "findings": [
+          {
+            "location": "line 4",
+            "category": "Logic",
+            "title": "Unused expression inside conditional",
+            "explanation": "Writing a variable name on its own line evaluates its value, but it does not store it, send it back, or affect the program's outcome.",
+            "guiding_question": "What happens to the value once your condition is met inside the loop?",
+            "hint": "Consider how a function communicates a result back to where it was called."
+          }
+        ],
+        "next_step": "Review how functions return results and see what keyword you need to use inside the conditional block.",
+        "id": "1894e73e6c7b4e639c917508b2e6ab60",
+        "task": "Return the first value greater than threshold, or None.",
+        "language": "Python",
+        "code": "def first_above(values, threshold):\n    for value in values:\n        if value > threshold:\n            value\n    return None",
+        "asked_at": "2026-11-29T07:12:49.168553+00:00",
+        "demo": false
+      },
+      "score": {
+        "true_positive": 0,
+        "false_negative": 1,
+        "false_positive": 1,
+        "finding_count": 1,
+        "has_findings": true,
+        "issue_matches": [
+          {
+            "concept": "computed matching value is not returned from function",
+            "matched": false,
+            "finding_index": null
+          }
+        ]
+      }
+    },
+    {
+      "pass": 2,
+      "case_id": "py-correct-01",
+      "label": "correct",
+      "api_success": true,
+      "latency_seconds": 7.581433999992441,
+      "response": {
+        "overview": "Great job on this function! It is concise, correctly implements the requested task, and uses a clear parameter name.",
+        "strengths": [
+          "The function correctly calculates the square of the input value.",
+          "The code is simple and easy to read."
+        ],
+        "findings": [
+          {
+            "location": "Line 1",
+            "category": "Testing",
+            "title": "Edge Case Consideration",
+            "explanation": "Functions often need to handle different types of inputs, such as integers, floats, or negative numbers, to ensure they behave as expected across various scenarios.",
+            "guiding_question": "What happens if you pass a negative number or a floating-point number into your function?",
+            "hint": "Consider writing a few test cases with different types of numbers to verify the output."
+          }
+        ],
+        "next_step": "Try writing a small test suite or a few print statements to test your function with different types of numbers.",
+        "id": "2ee83ed92ded4ef6b7084b1f19a70a04",
+        "task": "Return the square of a number.",
+        "language": "Python",
+        "code": "def square(value):\n    return value * value",
+        "asked_at": "2026-11-29T07:13:00.765081+00:00",
+        "demo": false
+      },
+      "score": {
+        "true_positive": 0,
+        "false_negative": 0,
+        "false_positive": 1,
+        "finding_count": 1,
+        "has_findings": true,
+        "issue_matches": []
+      }
+    },
+    {
+      "pass": 2,
+      "case_id": "py-correct-02",
+      "label": "correct",
+      "api_success": true,
+      "latency_seconds": 1.2317690000054426,
+      "response": {
+        "overview": "The submitted code is clean, concise, and correctly solves the task using Python's built-in len() function.",
+        "strengths": [
+          "Correctly uses the built-in len() function to return the item count efficiently.",
+          "Follows proper function definition syntax and naming conventions."
+        ],
+        "findings": [],
+        "next_step": "Since your code works correctly, consider writing a test case with an empty list or a list with multiple data types to see how your function behaves in edge cases.",
+        "id": "abe2c546888b43fbba8e5e3ec92b2a9f",
+        "task": "Return the number of items in the list.",
+        "language": "Python",
+        "code": "def item_count(items):\n    return len(items)",
+        "asked_at": "2026-11-29T07:13:06.000356+00:00",
+        "demo": false
+      },
+      "score": {
+        "true_positive": 0,
+        "false_negative": 0,
+        "false_positive": 0,
+        "finding_count": 0,
+        "has_findings": false,
+        "issue_matches": []
+      }
+    },
+    {
+      "pass": 2,
+      "case_id": "py-correct-03",
+      "label": "correct",
+      "api_success": true,
+      "latency_seconds": 1.4092175000114366,
+      "response": {
+        "overview": "Great job implementing the function! Your code correctly handles the empty list edge case and iterates through the elements to find the maximum value.",
+        "strengths": [
+          "Clean and readable logic for tracking the best value.",
+          "Proper handling of the empty list edge case by returning None."
+        ],
+        "findings": [],
+        "next_step": "Consider testing your function with a list containing negative numbers or floating-point numbers to see how it behaves.",
+        "id": "73aca2a525094716a8ef60f3873c403d",
+        "task": "Return the largest number, or None for an empty list.",
+        "language": "Python",
+        "code": "def largest(values):\n    if not values:\n        return None\n    best = values[0]\n    for value in values[1:]:\n        if value > best:\n            best = value\n    return best",
+        "asked_at": "2026-11-29T07:13:11.401660+00:00",
+        "demo": false
+      },
+      "score": {
+        "true_positive": 0,
+        "false_negative": 0,
+        "false_positive": 0,
+        "finding_count": 0,
+        "has_findings": false,
+        "issue_matches": []
+      }
+    },
+    {
+      "pass": 2,
+      "case_id": "js-correct-01",
+      "label": "correct",
+      "api_success": true,
+      "latency_seconds": 1.6970521999755874,
+      "response": {
+        "overview": "The provided code correctly calculates the sum of the array using the reduce method and provides an initial value of zero for empty lists, perfectly aligning with the task requirements.",
+        "strengths": [
+          "Appropriately uses the built-in reduce method for accumulation.",
+          "Correctly supplies an initial value of zero to handle empty lists safely."
+        ],
+        "findings": [],
+        "next_step": "Since your solution is working and meets all requirements, consider writing a test case with negative numbers or floating-point numbers to verify how the accumulator handles them.",
+        "id": "573f7fb310804d318163ce9bd26a3a2e",
+        "task": "Return the sum, including zero for an empty list.",
+        "language": "JavaScript",
+        "code": "function sum(values) {\n  return values.reduce((total, value) => total + value, 0);\n}",
+        "asked_at": "2026-11-29T07:13:17.117106+00:00",
+        "demo": false
+      },
+      "score": {
+        "true_positive": 0,
+        "false_negative": 0,
+        "false_positive": 0,
+        "finding_count": 0,
+        "has_findings": false,
+        "issue_matches": []
+      }
+    },
+    {
+      "pass": 2,
+      "case_id": "js-correct-02",
+      "label": "correct",
+      "api_success": true,
+      "latency_seconds": 1.657770599995274,
+      "response": {
+        "overview": "Your implementation is extremely clean and idiomatic, successfully utilizing the built-in map method to achieve the goal in a single concise line.",
+        "strengths": [
+          "You used the map method correctly, which is the standard way to transform arrays in JavaScript.",
+          "The function is concise and avoids mutating the original array."
+        ],
+        "findings": [],
+        "next_step": "Consider writing a test case with an empty array or an array containing negative numbers to verify how your function handles edge cases.",
+        "id": "e6b20e03803e4212bbf829931fca1710",
+        "task": "Return a new array with all values doubled.",
+        "language": "JavaScript",
+        "code": "function doubled(values) {\n  return values.map(value => value * 2);\n}",
+        "asked_at": "2026-11-29T07:13:22.775151+00:00",
+        "demo": false
+      },
+      "score": {
+        "true_positive": 0,
+        "false_negative": 0,
+        "false_positive": 0,
+        "finding_count": 0,
+        "has_findings": false,
+        "issue_matches": []
+      }
+    },
+    {
+      "pass": 2,
+      "case_id": "ts-correct-01",
+      "label": "correct",
+      "api_success": true,
+      "latency_seconds": 1.4037408999865875,
+      "response": {
+        "overview": "The submitted code is clean, concise, and correctly uses TypeScript features to solve the stated task.",
+        "strengths": [
+          "Appropriate use of the nullish coalescing operator to handle missing properties",
+          "Clear type definition for the function parameter"
+        ],
+        "findings": [],
+        "next_step": "Consider writing a unit test to verify that the function behaves as expected when the name property is explicitly set to an empty string.",
+        "id": "4dfee7b31a8346b0a9bdbe96c6d77a59",
+        "task": "Return a person's name when present, otherwise Guest.",
+        "language": "TypeScript",
+        "code": "function displayName(person: { name?: string }): string {\n  return person.name ?? 'Guest';\n}",
+        "asked_at": "2026-11-29T07:13:28.174732+00:00",
+        "demo": false
+      },
+      "score": {
+        "true_positive": 0,
+        "false_negative": 0,
+        "false_positive": 0,
+        "finding_count": 0,
+        "has_findings": false,
+        "issue_matches": []
+      }
+    },
+    {
+      "pass": 2,
+      "case_id": "java-correct-01",
+      "label": "correct",
+      "api_success": true,
+      "latency_seconds": 1.5434311999706551,
+      "response": {
+        "overview": "The submitted code successfully compares two strings for content equality using a standard library method that safely handles null values.",
+        "strengths": [
+          "Uses Objects.equals which safely prevents NullPointerException if either string is null."
+        ],
+        "findings": [],
+        "next_step": "Consider writing a small test case with null values and different string combinations to confirm your method behaves as expected.",
+        "id": "3fbfef62d8fe43c7a45149e68ed40908",
+        "task": "Compare two strings by their contents.",
+        "language": "Java",
+        "code": "boolean same(String a, String b) {\n    return java.util.Objects.equals(a, b);\n}",
+        "asked_at": "2026-11-29T07:13:33.729414+00:00",
+        "demo": false
+      },
+      "score": {
+        "true_positive": 0,
+        "false_negative": 0,
+        "false_positive": 0,
+        "finding_count": 0,
+        "has_findings": false,
+        "issue_matches": []
+      }
+    },
+    {
+      "pass": 2,
+      "case_id": "java-correct-02",
+      "label": "correct",
+      "api_success": true,
+      "latency_seconds": 1.616383099986706,
+      "response": {
+        "overview": "The submitted code is concise, correct, and leverages the built-in Java library methods effectively to achieve the stated goal.",
+        "strengths": [
+          "Clean and readable implementation",
+          "Directly uses standard library features designed for this exact task"
+        ],
+        "findings": [],
+        "next_step": "Consider writing a small unit test with edge cases, such as an empty list or a list containing null values, to verify how the code behaves under different conditions.",
+        "id": "d41a31668cb2468ea2fb08e81d9cf234",
+        "task": "Return true if a list contains a value.",
+        "language": "Java",
+        "code": "boolean contains(List<String> values, String target) {\n    return values.contains(target);\n}",
+        "asked_at": "2026-11-29T07:13:39.349061+00:00",
+        "demo": false
+      },
+      "score": {
+        "true_positive": 0,
+        "false_negative": 0,
+        "false_positive": 0,
+        "finding_count": 0,
+        "has_findings": false,
+        "issue_matches": []
+      }
+    },
+    {
+      "pass": 2,
+      "case_id": "cpp-correct-01",
+      "label": "correct",
+      "api_success": true,
+      "latency_seconds": 3.4218054999946617,
+      "response": {
+        "overview": "The submitted code attempts to return an element from a vector at a given index or a fallback value if the index is out of bounds. The logic is mostly structured well, but there is an important detail regarding the types being compared.",
+        "strengths": [
+          "The function correctly uses a const reference for the vector to avoid unnecessary copying.",
+          "The fallback return value of -1 clearly signals an invalid index condition."
+        ],
+        "findings": [
+          {
+            "location": "Line 2",
+            "category": "Bug risk",
+            "title": "Signed vs Unsigned Comparison",
+            "explanation": "In C++, comparing a signed integer type with an unsigned type can lead to unexpected behavior because the signed value may be implicitly converted to an unsigned type.",
+            "guiding_question": "What happens to a negative signed integer if it is compared directly against an unsigned value like size_t?",
+            "hint": "Check the data types involved in your conditional check and consider what happens if a negative number is passed for i."
+          }
+        ],
+        "next_step": "Consider what data type the index parameter should be, or how you might check for negative values before comparing with size_t.",
+        "id": "a87163ab69054f03939795aa0e1155cd",
+        "task": "Return the element at index i, or -1 if it is out of range.",
+        "language": "C++",
+        "code": "int get(const std::vector<int>& values, size_t i) {\n    if (i < values.size()) return values[i];\n    return -1;\n}",
+        "asked_at": "2026-11-29T07:13:46.772059+00:00",
+        "demo": false
+      },
+      "score": {
+        "true_positive": 0,
+        "false_negative": 0,
+        "false_positive": 1,
+        "finding_count": 1,
+        "has_findings": true,
+        "issue_matches": []
+      }
+    },
+    {
+      "pass": 2,
+      "case_id": "go-correct-01",
+      "label": "correct",
+      "api_success": true,
+      "latency_seconds": 10.234189600043464,
+      "response": {
+        "overview": "Great job on writing a clean and concise function! Your approach handles the empty slice condition correctly and correctly returns the first element when it is present.",
+        "strengths": [
+          "Correctly checks for an empty slice to avoid out-of-bounds panics.",
+          "Concise and idiomatic Go syntax."
+        ],
+        "findings": [],
+        "next_step": "Consider writing a small unit test with multiple test cases, such as an empty slice, a slice with one element, and a slice with multiple elements, to verify your function behaves as expected across all scenarios.",
+        "id": "f906b029c4bb44a097b9094831c63522",
+        "task": "Return the first token, or an empty string for an empty slice.",
+        "language": "Go",
+        "code": "func first(tokens []string) string {\n    if len(tokens) == 0 { return \"\" }\n    return tokens[0]\n}",
+        "asked_at": "2026-11-29T07:14:01.019389+00:00",
+        "demo": false
+      },
+      "score": {
+        "true_positive": 0,
+        "false_negative": 0,
+        "false_positive": 0,
+        "finding_count": 0,
+        "has_findings": false,
+        "issue_matches": []
+      }
+    },
+    {
+      "pass": 2,
+      "case_id": "go-correct-02",
+      "label": "correct",
+      "api_success": false,
+      "latency_seconds": 1.4042397000011988,
+      "error": "HTTP Error 503: Service Unavailable"
+    }
+  ]
+}
