@@ -1,6 +1,7 @@
 "use client";
 
 import { useEffect, useState, type FormEvent } from "react";
+import Link from "next/link";
 
 type Finding = { location: string; category: "Bug risk" | "Logic" | "Readability" | "Testing" | "Design"; title: string; explanation: string; guiding_question: string; hint: string };
 type Review = { id: string; task: string; language: string; code: string; overview: string; strengths: string[]; findings: Finding[]; next_step: string; asked_at: string; demo: boolean };
@@ -112,13 +113,14 @@ export default function Home() {
     <aside className="fixed inset-y-0 left-0 z-10 hidden w-[260px] flex-col border-r border-[#30363D] bg-[#161B22] px-5 py-6 lg:flex">
       <a href="#" className="mb-9 flex items-center gap-3 px-1"><span className="grid h-9 w-9 place-items-center rounded-xl bg-[#3FB950] text-[#0D1117]"><Sparkle/></span><span className="text-[15px] font-semibold tracking-[-.4px]">code<span className="text-[#3FB950]">mentor</span></span></a>
       <button onClick={startNewReview} className="flex items-center justify-center gap-2 rounded-lg bg-[#3FB950] px-3 py-2.5 text-[12px] font-semibold text-[#0D1117] transition hover:bg-[#56D364]"><span className="text-[16px] leading-none">+</span> New review</button>
+      <Link href="/leetcode" className="mt-2 flex items-center justify-center rounded-lg border border-[#30363D] px-3 py-2.5 text-[11px] font-medium text-[#B1BAC4] transition hover:border-[#3FB950] hover:text-[#3FB950]">LeetCode Coach <span className="ml-2 rounded bg-[#12261A] px-1.5 py-0.5 text-[8px] text-[#3FB950]">NEW</span></Link>
       <div className="mt-8 flex items-center justify-between px-1"><p className="text-[10px] font-semibold tracking-[1.3px] text-[#8B949E]">RECENT REVIEWS</p><span className="text-[10px] text-[#8B949E]">{history.length}</span></div>
       <nav className="mt-3 space-y-1 overflow-y-auto">{history.map((item) => <button key={item.id} onClick={() => openReview(item)} className={`w-full rounded-lg px-3 py-2.5 text-left transition ${review?.id === item.id ? "bg-[#12261A] text-[#3FB950]" : "text-[#8B949E] hover:bg-[#1C2128]"}`}><span className="block truncate text-[11px] font-medium">{item.task || `${item.language} code review`}</span><span className="mt-1 block text-[9px] text-[#8B949E]">{formatDate(item.asked_at)}{item.demo ? " - demo" : ""}</span></button>)}</nav>
       <div className="mt-auto rounded-xl border border-[#30363D] bg-[#161B22] p-3.5"><div className="flex items-center gap-2"><span className={`h-2 w-2 rounded-full ${serviceColor}`}/><span className="text-[10px] font-medium text-[#B1BAC4]">{serviceStatus}</span></div><p className="mt-2 text-[9px] leading-relaxed text-[#8B949E]">Status refreshes every 15 seconds. Gemini is verified when a review runs.</p></div>
     </aside>
 
     <section className="min-h-screen lg:ml-[260px]">
-      <header className="flex h-[64px] items-center justify-between border-b border-[#30363D] bg-[#161B22] px-5 sm:px-8"><div className="flex items-center gap-2 text-[11px] text-[#8B949E]"><span>Workspace</span><span>&gt;</span><span className="font-medium text-[#E6EDF3]">Code review</span></div><div className="flex items-center gap-2"><span className={`h-2 w-2 rounded-full ${serviceColor}`}/><span className="text-[10px] text-[#8B949E]">{serviceStatus}</span></div></header>
+      <header className="flex h-[64px] items-center justify-between border-b border-[#30363D] bg-[#161B22] px-5 sm:px-8"><div className="flex items-center gap-2 text-[11px] text-[#8B949E]"><span>Workspace</span><span>&gt;</span><span className="font-medium text-[#E6EDF3]">Code review</span></div><div className="flex items-center gap-3"><Link href="/leetcode" className="text-[10px] font-medium text-[#3FB950] hover:text-[#56D364]">LeetCode Coach</Link><div className="flex items-center gap-2"><span className={`h-2 w-2 rounded-full ${serviceColor}`}/><span className="text-[10px] text-[#8B949E]">{serviceStatus}</span></div></div></header>
 
       <div className="mx-auto max-w-[1040px] px-5 pb-16 pt-8 sm:px-8 sm:pt-10">
         <div className="mb-7"><p className="mb-2 text-[10px] font-semibold tracking-[1.6px] text-[#3FB950]">CODE-REVIEW MENTOR</p><h1 className="text-[29px] font-semibold tracking-[-1.1px] sm:text-[35px]">Learn to spot it yourself.</h1><p className="mt-2 max-w-[650px] text-[12px] leading-relaxed text-[#8B949E]">Get thoughtful code review, questions, and small hints. The mentor won&apos;t write your corrected solution for you.</p></div>
