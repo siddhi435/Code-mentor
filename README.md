@@ -122,11 +122,24 @@ Returns the latest 30 locally saved reviews.
 
 Submitted code is sent to Gemini when a live review is requested and is also stored in the local SQLite database. Remove API keys, passwords, tokens, and other secrets before submitting code. Gemini's free tier has usage limits, and Google may use free-tier prompts to improve its products. Review Google's current [Gemini API pricing and terms](https://ai.google.dev/gemini-api/docs/pricing) before using sensitive or proprietary code.
 
-## Initial benchmark
+## Code review evaluation
 
-On 2026-11-29, Code Mentor was evaluated with Gemini model `gemini-3.5-flash-lite` on 31 labeled snippets (20 buggy, 11 correct) across Python, JavaScript, TypeScript, Java, C++, and Go. Three passes made 93 requests; 88 succeeded (94.6% overall). Across the three passes, median issue recall was **80%** (range 76.5–85%), median finding precision was **64%** (59.1–68%), and the median correct-code false-positive rate was **20%** (20–27.3%). Median request latency was **1.97 s** (1.96–2.02 s); median p95 latency was **9.75 s** (9.29–10.23 s).
+Baseline evaluation **without RAG**, run on 2026-11-29 with Gemini model `gemini-3.5-flash-lite`:
 
-Issue scoring matches generated finding text against per-issue aliases and regular expressions. These are automatic proxy scores, not human or semantic-judge ratings. Quality scores use successful responses only; five calls failed with HTTP 503. Hint usefulness has not been rated. See the [raw three-pass report](backend/evaluation/results/20261129T070626Z/report.json), [labeled cases](backend/evaluation/cases.json), and [evaluation instructions](backend/evaluation/README.md) for the data and method.
+| Measure | Result |
+| --- | --- |
+| Labeled test cases | **31** (20 buggy, 11 correct) across Python, JavaScript, TypeScript, Java, C++, and Go |
+| Requests | **88/93 succeeded** across three passes (94.6% combined); five returned HTTP 503 |
+| Issue recall | **80%** median (76.5–85% range across passes) |
+| Finding precision | **64%** median (59.1–68% range) |
+| False-positive rate on buggy cases | **35%** median (30–35.3% range) |
+| False-positive rate on correct code | **20%** median (20–27.3% range) |
+| Median request latency | **1.97 s** (1.96–2.02 s range) |
+| p95 request latency | **9.75 s** (9.29–10.23 s range) |
+
+Issue matching uses aliases and regular expressions against generated finding text. These are automatic proxy scores, not human or semantic-judge ratings. Quality and latency scores exclude the five failed calls; the success rate includes them. Hint usefulness was not rated. **No RAG comparison or controlled student-learning evaluation has been run yet.** The LeetCode Coach's local transfer-check counts are practice signals, not evidence that students learned more.
+
+See the [raw three-pass report](backend/evaluation/results/20261129T070626Z/report.json), [labeled cases](backend/evaluation/cases.json), and [evaluation instructions](backend/evaluation/README.md) for the data and method.
 
 ## Project structure
 
