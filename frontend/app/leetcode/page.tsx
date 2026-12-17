@@ -418,7 +418,7 @@ export default function LeetCodeCoachPage() {
       </header>
 
       <div className="mx-auto max-w-[1040px] px-5 pb-16 pt-8 sm:px-8 sm:pt-10">
-        <div className="mb-7"><p className="mb-2 text-[10px] font-semibold tracking-[1.6px] text-[#3FB950]">LEETCODE COACH · PRACTICE MODE</p><h1 className="text-[29px] font-semibold tracking-[-1.1px] sm:text-[35px]">Choose a problem. Learn the pattern.</h1><p className="mt-2 max-w-[700px] text-[12px] leading-relaxed text-[#8B949E]">Make a prediction, reveal hints when you need them, then try a fresh example without help.</p></div>
+        <div className="mb-7"><p className="mb-2 text-[10px] font-semibold tracking-[1.6px] text-[#3FB950]">LEETCODE COACH · PRACTICE MODE</p><h1 className="text-[29px] font-semibold tracking-[-1.1px] sm:text-[35px]">Choose a problem. Learn the pattern.</h1><p className="mt-2 max-w-[700px] text-[12px] leading-relaxed text-[#8B949E]">Make a prediction, reveal hints when you need them, then try a fresh example without help.</p><Link href="/leetcode/custom" className="mt-3 inline-flex rounded-lg border border-[#3FB950] px-3 py-2 text-[10px] font-semibold text-[#3FB950] hover:bg-[#12261A]">Working on another problem? Paste it for a custom guide →</Link></div>
 
         <section className="rounded-2xl border border-[#30363D] bg-[#161B22] p-5 sm:p-6">
           <label className="text-[10px] font-semibold tracking-[.5px] text-[#8B949E]">CHOOSE A PROBLEM
