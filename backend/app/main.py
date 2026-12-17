@@ -2,6 +2,7 @@ from __future__ import annotations
 
 import asyncio
 import json
+import logging
 from typing import Literal
 
 import httpx
@@ -13,6 +14,9 @@ from pydantic import BaseModel, Field
 from pydantic_settings import BaseSettings, SettingsConfigDict
 
 from .database import initialize_database, list_reviews, save_review
+
+
+logger = logging.getLogger(__name__)
 
 
 class Settings(BaseSettings):
@@ -164,9 +168,17 @@ async def _generate_review(request: ReviewRequest) -> ReviewContent:
             status_code = 502
         raise HTTPException(status_code=status_code, detail=detail) from exc
     except httpx.HTTPError as exc:
+        # Keep transport diagnostics in backend logs without exposing credentials.
+        diagnostic = str(exc)
+        if settings.gemini_api_key:
+            diagnostic = diagnostic.replace(settings.gemini_api_key, "[redacted]")
+        logger.warning("Gemini transport failure (%s): %s", type(exc).__name__, diagnostic)
         raise HTTPException(
             status_code=503,
-            detail="This backend cannot reach Gemini from its current network. Check internet or proxy settings.",
+            detail=(
+                "This backend cannot reach Gemini from its current network. "
+                f"Check internet or proxy settings. ({type(exc).__name__})"
+            ),
         ) from exc
     except (json.JSONDecodeError, ValueError) as exc:
         raise HTTPException(status_code=502, detail="Gemini returned an invalid review. Please try again.") from exc
