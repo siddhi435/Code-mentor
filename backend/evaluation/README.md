@@ -1,5 +1,19 @@
 # Code Mentor benchmark
 
+## Backend API tests
+
+From `backend/`, install the development dependencies and run the API tests:
+
+```powershell
+python -m pip install -r requirements-dev.txt
+python -m pytest
+```
+
+The tests use an isolated temporary SQLite database and mock Gemini, so they do
+not make network requests or require an API key. They lock down the health and
+root responses, demo and live review behavior, saved review history, request
+size validation, and the API error path.
+
 ## Run it
 
 Start the backend from `backend/` with a configured Gemini key, then run:

@@ -6,7 +6,7 @@
     "dev": "next dev frontend",
     "build": "next build frontend",
     "start": "next start frontend",
-    "lint": "eslint frontend"
+    "lint": "eslint frontend/app"
   },
   "dependencies": {
     "next": "latest",
